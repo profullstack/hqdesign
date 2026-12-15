@@ -122,6 +122,8 @@ export async function render(dir: string, opts: RenderOpts = {}): Promise<Render
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
     await cdp.send('Page.enable', {}, sessionId);
+    // Without this the scrollbar takes 15px of a desktop viewport: a dark strip in shots, a narrower layout in lint.
+    await cdp.send('Emulation.setScrollbarsHidden', { hidden: true }, sessionId).catch(() => {});
     const out: Rendered[] = [];
     for (const [i, width] of widths.entries()) {
       const height = width < 600 ? 812 : 800;
@@ -202,7 +204,7 @@ function lintInPage(opts: { width: number; doc: boolean }): any[] {
   };
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const bad = new Map(); let small = 0, smallest = 99, smallSel = ''; const sizes = new Set();
+  const bad = new Map(); let small = 0, smallest = 99, smallSel = '', unmeasured = 0; const sizes = new Set();
   for (let n: any = walker.nextNode(); n; n = walker.nextNode()) {
     const text = n.nodeValue.trim();
     const el = n.parentElement;
@@ -211,9 +213,13 @@ function lintInPage(opts: { width: number; doc: boolean }): any[] {
     const px = parseFloat(cs.fontSize);
     sizes.add(Math.round(px));
     if (px < 12) { small++; if (px < smallest) { smallest = px; smallSel = sel(el); } }
-    if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' || cs.webkitTextFillColor && rgba(cs.webkitTextFillColor)[3] < 0.5) continue;
-    const bg = backdrop(el); if (!bg) continue;
-    const fg = over(rgba(cs.color), bg);
+    // Gradient-clipped and outlined display type has no single text color to measure.
+    if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' || parseFloat(cs.webkitTextStrokeWidth) > 0) continue;
+    const bg = backdrop(el); if (!bg) { unmeasured++; continue; }
+    // What is painted is the fill color when one is set, not `color`.
+    const paint = rgba(cs.webkitTextFillColor || cs.color);
+    if (paint[3] < 0.5) continue;
+    const fg = over(paint, bg);
     const a = lum(fg), b = lum(bg);
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     const large = px >= 24 || (px >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
@@ -222,16 +228,31 @@ function lintInPage(opts: { width: number; doc: boolean }): any[] {
       if (!bad.has(key)) bad.set(key, { ratio, need: large ? 3 : 4.5, where: sel(el), text: text.slice(0, 40) });
     }
   }
-  for (const b of [...bad.values()].sort((x: any, y: any) => x.ratio - y.ratio).slice(0, 6)) add(b.ratio < 3 ? 'error' : 'warn', 'contrast', `low contrast ${b.ratio.toFixed(1)}:1 (needs ${b.need}:1) on ${b.where}: "${b.text}"`);
+  for (const b of [...bad.values()].sort((x: any, y: any) => x.ratio - y.ratio).slice(0, 6)) add(b.ratio < 3 ? 'error' : 'warn', 'contrast', `low contrast ${(Math.floor(b.ratio * 100) / 100).toFixed(2)}:1 (needs ${b.need}:1) on ${b.where}: "${b.text}"`);
   if (small) add('warn', 'small-text', `${small} piece${small > 1 ? 's' : ''} of text under 12px (smallest ${smallest}px, at ${smallSel})`);
-  if (opts.doc && sizes.size > 9) add('info', 'type-scale', `${sizes.size} different font sizes in use; a tight page uses 5 to 7`);
+  if (opts.doc && unmeasured > 3) add('info', 'contrast-unmeasured', `${unmeasured} pieces of text sit on a gradient, image or glass background, where contrast cannot be measured: check them in the screenshot`);
+  if (opts.doc && sizes.size > 12) add('info', 'type-scale', `${sizes.size} different font sizes in use; a tight page uses fewer than ten`);
+
+  // Text cut off by its own box, or sticking out of the box that holds it.
+  const clipped: string[] = [], spilled: string[] = [];
+  for (const el of all) {
+    if (!el.childNodes.length || ![...el.childNodes].some((n: any) => n.nodeType === 3 && n.nodeValue.trim().length > 1) || !visible(el) || el.closest('svg, pre, table')) continue;
+    const cs = getComputedStyle(el);
+    if (/hidden|clip/.test(cs.overflowX) && cs.textOverflow !== 'ellipsis' && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 4 && cs.position !== 'absolute' && (cs.clipPath || 'none') === 'none') clipped.push(sel(el)); // skips screen-reader-only text, clipped on purpose
+    const box = el.parentElement;
+    if (box && box !== document.body && cs.position === 'static' && cs.display !== 'inline' && getComputedStyle(box).overflowX === 'visible' && el.scrollWidth > el.clientWidth + 2 && el.getBoundingClientRect().left + el.scrollWidth > box.getBoundingClientRect().right + 4) spilled.push(sel(el));
+  }
+  if (clipped.length) add('warn', 'text-clipped', `${clipped.length} piece${clipped.length > 1 ? 's' : ''} of text cut off at ${opts.width}px: ${[...new Set(clipped)].slice(0, 4).join(', ')}`);
+  if (spilled.length) add('warn', 'text-spill', `text sticks out of its box at ${opts.width}px: ${[...new Set(spilled)].slice(0, 4).join(', ')}`);
 
   if (opts.width <= 480) {
-    const tiny = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select')].filter((el: any) => {
-      if (!visible(el) || (el.tagName === 'A' && getComputedStyle(el).display === 'inline')) return false;
+    // Text links are exempt (they are spaced by the text around them); controls and button-like links are not.
+    const tiny = [...document.querySelectorAll('a.button, a.icon-button, a.tile, button, input:not([type=hidden]), select')].filter((el: any) => {
+      if (!visible(el) || el.disabled || el.closest('fieldset[disabled]')) return false;
       const r = el.getBoundingClientRect(); return r.width < 24 || r.height < 24;
     });
-    if (tiny.length) add('warn', 'tap-target', `${tiny.length} tap target${tiny.length > 1 ? 's' : ''} smaller than 24px at ${opts.width}px: ${tiny.slice(0, 3).map(sel).join(', ')}`);
+    const named = (el: any) => { const r = el.getBoundingClientRect(); const label = (el.textContent || el.getAttribute('aria-label') || el.name || '').trim().slice(0, 24); return `${sel(el)}${label ? ` "${label}"` : ''} (${Math.round(r.width)}x${Math.round(r.height)}px)`; };
+    if (tiny.length) add('warn', 'tap-target', `${tiny.length} tap target${tiny.length > 1 ? 's' : ''} smaller than 24px at ${opts.width}px: ${tiny.slice(0, 3).map(named).join(', ')}`);
   }
 
   if (opts.doc) {
@@ -262,13 +283,14 @@ function lintInPage(opts: { width: number; doc: boolean }): any[] {
     for (const sh of document.styleSheets) { try { scan(sh.cssRules); } catch { /* cross-origin sheet */ } }
     const unknown = new Set();
     for (const el of all) for (const c of el.classList) if (!defined.has(c)) unknown.add(c);
-    if (unknown.size) add('warn', 'unknown-class', `${unknown.size} class name${unknown.size > 1 ? 's' : ''} with no CSS behind ${unknown.size > 1 ? 'them' : 'it'} (invented or misspelled): ${[...unknown].slice(0, 8).join(', ')}`);
+    if (unknown.size) add(unknown.size > 2 ? 'warn' : 'info', 'unknown-class', `${unknown.size} class name${unknown.size > 1 ? 's' : ''} with no CSS behind ${unknown.size > 1 ? 'them' : 'it'} (invented or misspelled): ${[...unknown].slice(0, 8).join(', ')}`);
 
     const own = [...document.querySelectorAll('style')].map((st) => st.textContent || '').join('\n') + [...document.querySelectorAll('[style]')].filter((el) => !el.closest('svg')).map((el: any) => el.getAttribute('style')).join('\n');
     const root = getComputedStyle(document.documentElement);
     const missing = [...new Set([...own.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)].map((x) => x[1]))].filter((v) => !root.getPropertyValue(v).trim() && !new RegExp(v + '\\s*:').test(own));
     if (missing.length) add('warn', 'unknown-token', `${missing.length} CSS variable${missing.length > 1 ? 's' : ''} used but never defined (the declaration is ignored): ${missing.slice(0, 8).join(', ')}`);
-    const hard = (own.match(/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab)\(/gi) || []).length;
+    // Only declarations count: drop selectors so an id like #cafe is not read as a color.
+    const hard = (own.replace(/[^{};]*\{/g, '{').match(/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab)\(/gi) || []).length;
     if (hard > 8) add('warn', 'hard-colors', `${hard} hard-coded colors in the page CSS; use the --pf-* tokens so the look stays in charge`);
     else if (hard) add('info', 'hard-colors', `${hard} hard-coded color${hard > 1 ? 's' : ''} in the page CSS; prefer --pf-* tokens`);
   }

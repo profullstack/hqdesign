@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-look="clarity">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slowdrip: cold brew delivered every Friday in Lisbon</title>
+<meta name="description" content="Slowdrip delivers two 1-litre bottles of cold brew to your door in Lisbon every Friday for 14 euros a week. Join the waitlist before 12 January. The first 200 people get week one free.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .topbar { padding-block: var(--pf-space-5); }
+  .wordmark { align-items: center; color: var(--pf-color-ink); display: inline-flex; font-size: var(--pf-text-lg); font-weight: 800; gap: var(--pf-space-2); letter-spacing: -0.02em; text-decoration: none; }
+  .wordmark svg { block-size: 1.5rem; inline-size: 1.5rem; }
+  .topbar-note { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+
+  .hero { display: flex; flex-direction: column; gap: var(--pf-space-5); padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.5rem, 6vw, 4.5rem); }
+  .hero .badge { color: color-mix(in srgb, var(--pf-color-accent) 62%, var(--pf-color-ink)); font-size: var(--pf-text-sm); }
+  .lede { color: var(--pf-color-ink-muted); font-size: var(--pf-text-lg); margin-inline: auto; max-inline-size: 34rem; }
+
+  .join { inline-size: 100%; max-inline-size: 31rem; text-align: start; }
+  .join-row { display: grid; gap: var(--pf-space-3); }
+  .join button { color: var(--pf-color-ink); }
+  .join-note { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); margin-block-start: var(--pf-space-3); text-align: center; }
+  @media (min-width: 34rem) {
+    .join-row { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+
+  .numbers { border-block: 1px solid var(--pf-color-border); padding-block: var(--pf-space-6); text-align: center; }
+  .numbers .stat { justify-items: center; }
+  .numbers .stat > span:last-child { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+
+  .band { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .band + .band { padding-block-start: var(--pf-space-4); }
+  .band-head { margin-block-end: var(--pf-space-6); margin-inline: auto; max-inline-size: 36rem; text-align: center; }
+  .band-head p { color: var(--pf-color-ink-muted); margin-block-start: var(--pf-space-3); }
+
+  .benefit { display: flex; flex-direction: column; gap: var(--pf-space-3); }
+  .benefit svg { block-size: 2.25rem; color: var(--pf-color-ink); inline-size: 2.25rem; }
+  .benefit p { color: var(--pf-color-ink-muted); }
+
+  .faq { margin-inline: auto; max-inline-size: 42rem; }
+  .faq summary { font-size: var(--pf-text-lg); padding-block: var(--pf-space-2); }
+  .faq details p { color: var(--pf-color-ink-muted); max-inline-size: 60ch; padding-block-end: var(--pf-space-2); }
+
+  .closing { align-items: center; border-block-start: 1px solid var(--pf-color-border); display: flex; flex-direction: column; gap: var(--pf-space-4); text-align: center; }
+  .band.closing { margin-block-start: var(--pf-space-5); padding-block-start: clamp(2.5rem, 5vw, 4rem); }
+  .closing p { color: var(--pf-color-ink-muted); max-inline-size: 32rem; }
+  .closing .button { color: var(--pf-color-ink); }
+
+  .foot { border-block-start: 1px solid var(--pf-color-border); color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); padding-block: var(--pf-space-5); }
+  .foot a { color: inherit; padding-block: var(--pf-space-1); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="topbar cluster" data-justify="between">
+    <a class="wordmark" href="#top" aria-label="Slowdrip home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.2 6 7.300 6 10.500a6 6 0 0 1-12 0C6 10.300 8.500 7.200 12 3z"/><path d="M9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/></svg>
+      Slowdrip
+    </a>
+    <span class="topbar-note">Lisbon · launching 12 January</span>
+  </div>
+
+  <main id="top">
+    <header class="hero">
+      <span class="badge" data-tone="success">First 200 sign-ups get week one free</span>
+      <h1>Cold brew at your door every Friday</h1>
+      <p class="lede">Two 1-litre bottles, brewed slow and delivered anywhere in Lisbon, for 14 euros a week.</p>
+
+      <form class="join" id="join" action="#join" method="post">
+        <label for="email">Your email address</label>
+        <div class="join-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@work.com" required>
+          <button type="submit">Join the waitlist</button>
+        </div>
+        <p class="join-note">Free to join. No card needed. We email you once, before 12 January.</p>
+      </form>
+    </header>
+
+    <section class="numbers" aria-label="Slowdrip in numbers">
+      <div class="grid" data-columns="3">
+        <div class="stat">
+          <span>Every week</span>
+          <strong>2 litres</strong>
+          <span>about 8 tall glasses</span>
+        </div>
+        <div class="stat">
+          <span>Flat price</span>
+          <strong>€14</strong>
+          <span>€1.75 a glass, delivery included</span>
+        </div>
+        <div class="stat">
+          <span>Launch day</span>
+          <strong>12 Jan</strong>
+          <span>bottles every Friday after</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="why">
+      <div class="band-head">
+        <h2 id="why">A full work week of coffee, sorted</h2>
+        <p>You work from home. The good café is a 20 minute round trip. Slowdrip puts it in your fridge instead.</p>
+      </div>
+      <div class="grid" data-columns="3">
+        <article class="card benefit">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 3"/></svg>
+          <h3>Skip the café run</h3>
+          <p>Pour a glass in 10 seconds between calls. No queue, no kettle, no grinder to clean.</p>
+        </article>
+        <article class="card benefit">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h10v5l3 5v16a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V14l3-5z"/><path d="M10 20h16"/></svg>
+          <h3>Never run out by Wednesday</h3>
+          <p>Two litres covers Monday to Friday at a glass or two a day. It keeps for 10 days in the fridge.</p>
+        </article>
+        <article class="card benefit">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="26" height="23" rx="3"/><path d="M5 15h26M12 4v7M24 4v7M12 23l4 4 8-8"/></svg>
+          <h3>Friday is handled</h3>
+          <p>Fresh bottles arrive every Friday morning. We collect the empties on the same trip.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="questions">
+      <div class="band-head">
+        <h2 id="questions">Three things people ask first</h2>
+      </div>
+      <div class="faq">
+        <details class="accordion" open>
+          <summary>Does joining the waitlist cost anything?</summary>
+          <p>No. You give us an email address and nothing else. Before 12 January we send one message with a link to pick your delivery address. You only pay once you confirm.</p>
+        </details>
+        <details class="accordion">
+          <summary>How does the free first week work?</summary>
+          <p>The first 200 people on the list get their first two bottles free. From the second Friday it is 14 euros a week.</p>
+        </details>
+        <details class="accordion">
+          <summary>Where do you deliver?</summary>
+          <p>Lisbon only at launch. If we cannot reach your street on day one, we tell you in that first email instead of taking your order.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="band closing" aria-labelledby="again">
+      <h2 id="again">Your first two litres are on us</h2>
+      <p>200 free first weeks, handed out in the order people sign up. We launch on 12 January.</p>
+      <a class="button" href="#join">Join the waitlist</a>
+    </section>
+  </main>
+
+  <footer class="foot cluster" data-justify="between">
+    <span>Slowdrip, Lisbon. Cold brew by subscription.</span>
+    <a href="mailto:ola@slowdrip.example">ola@slowdrip.example</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+name: publish
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    env:
+      HQDESIGN_NO_SANDBOX: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build && pnpm test
+      # A version that is already on npm (published by hand, or still propagating: E409) is success.
+      - run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "@profullstack/hqdesign@$v" version >/dev/null 2>&1; then echo "already published"; exit 0; fi
+          npm publish --access public 2>&1 | tee publish.log || grep -q E409 publish.log
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

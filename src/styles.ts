@@ -32,7 +32,8 @@ export const BUILTIN: Style[] = [
     Typography: large and plain. Headline does the work; body text stays at reading size with a narrow measure.
     Color: white space is the design. The only strong color is the call to action. Use the green trust badge once.
     Copy: say what the buyer gets, in their words. Numbers over adjectives. Each feature title is an outcome, not a feature name.
-    Avoid: carousels, more than one primary button per screen, stock-photo placeholders, decorative gradients, jargon.`),
+    Avoid: carousels, more than one primary button per screen, stock-photo placeholders, decorative gradients, jargon.
+    Look notes: white text on the look's orange button is too faint, so set the button text to var(--pf-color-ink). Darken the green badge text the same way if it sits on a pale green.`),
   s('midnight', 'Midnight SaaS', 'High converting', 'midnight', 'dark', ['landing', 'pricing', 'waitlist'],
     'Dark developer SaaS with a faint grid, violet glow and a glowing button.',
     `Direction: a dark product page for a technical buyer. Precise, a little dramatic, never noisy.
@@ -48,7 +49,8 @@ export const BUILTIN: Style[] = [
     Typography: confident sans headline, body at comfortable reading size.
     Color: the panel is the only saturated area on the page. Everything else stays white and near-black.
     Copy: direct second person. The form label says exactly what happens after submit.
-    Avoid: filling the panel with clutter, repeating the hero layout further down, tiny form fields.`),
+    Avoid: filling the panel with clutter, repeating the hero layout further down, tiny form fields.
+    Look notes: the look paints a fixed indigo band behind the right side of the whole page, which does not line up with .split and sits behind later sections. Set body { background: var(--pf-color-canvas) } and draw the panel yourself as the right-hand child of a <section class="split"> (not a <header>), filled with var(--pf-color-primary) and text in var(--pf-color-on-primary).`),
   s('urgency', 'Launch day', 'High converting', 'urgency', 'light', ['landing', 'waitlist', 'shop'],
     'Cream and yellow, a red live badge and an uppercase call to action.',
     `Direction: a launch or limited-offer page with real energy. Loud on purpose, still honest.
@@ -64,7 +66,8 @@ export const BUILTIN: Style[] = [
     Typography: serif for headlines and body, small caps or spaced uppercase for kickers and labels. Strict hierarchy with few sizes.
     Color: paper and ink, one red for kickers. No colored backgrounds behind text blocks.
     Copy: complete sentences, a point of view, real headlines that could be printed.
-    Avoid: cards with shadows, rounded pill buttons, icons next to headings, centered body text.`),
+    Avoid: cards with shadows, rounded pill buttons, icons next to headings, centered body text.
+    Look notes: the red kicker is .badge, not .eyebrow. The look puts its drop cap on the paragraph right after the h1, so wrap the h1 and standfirst in <hgroup> and give the first body paragraph your own drop cap. Bring the h1 down to a headline size that fits on three lines.`),
   s('swiss', 'Swiss grid', 'Magazine', 'swiss', 'light', ['landing', 'portfolio', 'docs'],
     'International Typographic Style: tight grid, lowercase headline, one red bar.',
     `Direction: objective, ordered and typographic. The grid is visible in how things line up.
@@ -80,7 +83,8 @@ export const BUILTIN: Style[] = [
     Typography: uppercase display type as large as the screen allows (use --fluid with a plain fallback first), plain body copy for contrast.
     Color: the look supplies yellow and black. Do not add colors.
     Copy: short, literal, dry. Say the obvious thing plainly. Buttons say exactly what they do.
-    Avoid: soft shadows, subtle grays, rounded cards, long paragraphs, polite marketing voice.`),
+    Avoid: soft shadows, subtle grays, rounded cards, long paragraphs, polite marketing voice.
+    Look notes: the look sets every font to a heavy display face, so put body copy in var(--pf-font-mono) to get the contrast between loud headings and plain text.`),
   s('glass', 'Aurora glass', 'Modern', 'glass', 'dark', ['landing', 'waitlist', 'pricing'],
     'Aurora gradient mesh, frosted translucent cards, pill buttons.',
     `Direction: soft, luminous and modern. Feels like a consumer app launch.
@@ -88,7 +92,8 @@ export const BUILTIN: Style[] = [
     Typography: rounded friendly sans, large headline, relaxed body. Few words per section.
     Color: the aurora background does the decorating. Cards stay translucent; keep text on them high contrast.
     Copy: warm and brief. One idea per card, written as a benefit.
-    Avoid: dense tables, small gray text on glass, more than three cards in a row, stacking gradients on gradients.`),
+    Avoid: dense tables, small gray text on glass, more than three cards in a row, stacking gradients on gradients.
+    Look notes: the look paints its gradient on every button and ignores data-variant, so define your own quiet class (transparent background, ink text, a border) for secondary actions. A .badge in a centered stack needs align-self: center.`),
   s('bento', 'Bento keynote', 'Modern', 'bento', 'light', ['landing', 'pricing', 'dashboard'],
     'Soft gray page of rounded tiles, the first tile dark with a gradient heading.',
     `Direction: a keynote-style feature board. Each tile makes one claim and proves it.
@@ -96,7 +101,8 @@ export const BUILTIN: Style[] = [
     Typography: very large numerals and short tile headings, small supporting captions.
     Color: neutral tiles, one gradient moment in the hero tile, accents only on numbers.
     Copy: tile headings of two to five words. Every number has a unit and a plain caption.
-    Avoid: paragraphs inside tiles, equal-size tiles everywhere, icons as filler, more than twelve tiles.`),
+    Avoid: paragraphs inside tiles, equal-size tiles everywhere, icons as filler, more than twelve tiles.
+    Look notes: the first .card in a .grid becomes the dark hero tile by itself; inside it set muted text, kickers and badges to a light color so they stay readable. The look makes --pf-color-border transparent, so draw dividers with color-mix(in srgb, currentColor 15%, transparent). Primary-colored text on the page background is too faint for body-size links: keep those ink-colored and underlined.`),
   s('terminal', 'Terminal session', 'Retro screens', 'terminal', 'dark', ['landing', 'docs', 'waitlist'],
     'A CLI session: monospace, $ prompt, blinking cursor, window dots on cards.',
     `Direction: a developer tool presented as the terminal it lives in. Credible to people who read man pages.
@@ -104,7 +110,8 @@ export const BUILTIN: Style[] = [
     Typography: monospace throughout, sizes kept few. Use weight and spacing for hierarchy, not size.
     Color: the look supplies the phosphor palette. Use the accent for prompts and success output only.
     Copy: terse, exact, lowercase where a shell would be. Real flags, real paths, real exit output.
-    Avoid: marketing adjectives, emoji, rounded friendly cards, fake typing animation that needs JavaScript.`),
+    Avoid: marketing adjectives, emoji, rounded friendly cards, fake typing animation that needs JavaScript.
+    Look notes: the look already adds the "$ " prompt and a cursor to the h1, window dots to every .card and "> " markers to lists inside main. Do not draw those yourself.`),
   s('bbs', 'ANSI board', 'Retro screens', 'bbs', 'dark', ['landing', 'blog', 'portfolio'],
     '1993 dial-up board: black, block shading, cyan and magenta, [C]onnect menu.',
     `Direction: a bulletin board login screen from 1993, used sincerely. Nostalgic, readable, navigable.
@@ -112,7 +119,8 @@ export const BUILTIN: Style[] = [
     Typography: monospace, fixed rhythm, uppercase labels.
     Color: the look supplies cyan, magenta and block shading. Keep body text light on black.
     Copy: board voice: short system messages, handles instead of names, dates and counts in columns.
-    Avoid: modern rounded UI, hero images, long prose, anything that needs a mouse to understand.`),
+    Avoid: modern rounded UI, hero images, long prose, anything that needs a mouse to understand.
+    Look notes: the look decorates the h1 with its own block characters and a menu line, and marks each h2. Keep the h1 text short (under 20 characters) so that line does not wrap on a phone, and do not add your own decorations around headings.`),
   s('synthwave', 'Synthwave', 'Retro screens', 'synthwave', 'dark', ['landing', 'waitlist', 'portfolio'],
     '1980s sunset gradient, chrome italic headline, perspective grid floor.',
     `Direction: an 80s album cover as a launch page. Big mood up top, clear information below.
@@ -120,7 +128,8 @@ export const BUILTIN: Style[] = [
     Typography: italic display headline once; everything else in a clean sans so it stays legible.
     Color: the look supplies sunset and grid. Do not put body text over the gradient.
     Copy: short and stylish in the hero, plain and useful in the panels.
-    Avoid: repeating the chrome effect, neon body text, more than one full-height section.`),
+    Avoid: repeating the chrome effect, neon body text, more than one full-height section.
+    Look notes: white text on the look's pink button is too faint. Give calls to action background: var(--pf-color-accent) with color: var(--pf-color-canvas).`),
   s('whitecube', 'White cube', 'Gallery', 'whitecube', 'light', ['portfolio', 'shop', 'blog'],
     'Gallery walls: white, light display type, shadowed figures, small-caps captions.',
     `Direction: a gallery wall. The work is everything, the interface nearly disappears.
@@ -128,7 +137,8 @@ export const BUILTIN: Style[] = [
     Typography: light weight display type, small-caps captions with title, medium and year.
     Color: white, black and the work itself.
     Copy: sparse. Titles, dates, materials. One paragraph of statement at most.
-    Avoid: cards, buttons that shout, badges, hover text overlays, more than one typeface.`),
+    Avoid: cards, buttons that shout, badges, hover text overlays, more than one typeface.
+    Look notes: this look sets captions and muted text too pale and small to read. Set figcaption and .muted to color-mix(in srgb, var(--pf-color-ink) 65%, var(--pf-color-canvas)) at 0.875rem or larger. The first child of each figure gets the shadow, so put the artwork first.`),
   s('darkroom', 'Darkroom', 'Gallery', 'darkroom', 'dark', ['portfolio', 'blog'],
     'Near-black with a red safelight glow and thin uppercase headlines.',
     `Direction: a photographer's contact sheet viewed in a darkroom. Moody, slow, deliberate.
@@ -152,11 +162,12 @@ export const BUILTIN: Style[] = [
     Typography: serif capitals with wide letter spacing for titles, a refined serif for text. Small sizes, lots of air.
     Color: ivory, black and gold rules. Nothing else.
     Copy: few words, no exclamation marks, materials and provenance instead of claims.
-    Avoid: discount language, badges, dense grids, bright buttons, more than three items per row.`),
+    Avoid: discount language, badges, dense grids, bright buttons, more than three items per row.
+    Look notes: gold is for rules and borders only, never text. Set letter-spacing: 0 on text that is not in capitals. This style overrides the shop recipe: no cart button, no reviews, three pieces.`),
   s('docs', 'Plain docs', 'Utility', null, 'auto', ['docs', 'blog'],
     'The house theme as is: readable documentation with code, tables and a sidebar.',
     `Direction: documentation people can scan in ten seconds and read for ten minutes. No decoration.
-    Layout: header with the project name, version badge and three links. Use .split with a narrow nav of section links and a .prose article. The article opens with what the thing is in one sentence and an install block, then task-based sections with code blocks, an options table, and a troubleshooting section built from details.accordion. End with next steps as a link list.
+    Layout: header with the project name, version badge and three links. A narrow nav of section links beside a .prose article, in a two-column grid of your own. The article opens with what the thing is in one sentence and an install block, then task-based sections with code blocks, an options table, and a troubleshooting section built from details.accordion. End with next steps as a link list.
     Typography: the default scale. Headings as sentence case tasks ("Install", "Deploy a site").
     Color: the house tokens in whichever theme the reader's system uses. Alerts only for real warnings.
     Copy: second person, present tense, one instruction per sentence. Every command is copyable and real.

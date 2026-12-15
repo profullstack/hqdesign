@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-look="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zap docs: deploy a static site over ssh</title>
+<meta name="description" content="zap deploys a static site to your own server over SSH with one command. Atomic releases, instant rollback, the last 5 releases kept, no daemon on the server.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  body { font-size: var(--pf-text-sm); }
+  .site-header { border-bottom: 1px solid var(--pf-color-border); padding-block: var(--pf-space-3); }
+  .brand { color: var(--pf-color-ink); font-size: var(--pf-text-md); font-weight: 700; text-decoration: none; }
+  .brand b { color: var(--pf-color-primary); }
+  .site-header nav a, .toc a { color: var(--pf-color-ink-muted); display: inline-block; padding-block: 0.35rem; text-decoration: none; }
+  .site-header nav a:hover, .toc a:hover { color: var(--pf-color-primary); }
+
+  .top { padding-block: clamp(2rem, 5vw, 3.5rem) var(--pf-space-6); }
+  h1 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -0.02em; line-height: 1.25; max-width: 34ch; }
+  h2 { font-size: var(--pf-text-md); letter-spacing: 0; text-transform: uppercase; }
+  h2::before { color: var(--pf-color-primary); content: "## "; }
+  h3 { font-size: var(--pf-text-sm); letter-spacing: 0; }
+  .lede { color: var(--pf-color-ink-muted); max-width: 62ch; }
+
+  .term pre { background: transparent; border: 0; border-radius: 0; padding: 0; }
+  .term { border-color: var(--pf-color-border); }
+  .term-title { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); inset-block-start: 0.55rem; inset-inline: 4.5rem 1rem; overflow: hidden; position: absolute; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+  pre { margin: 0; font-size: var(--pf-text-sm); line-height: 1.55; padding: var(--pf-space-4); }
+  pre code { font-size: inherit; }
+  .p { color: var(--pf-color-primary); user-select: none; }
+  .ok { color: var(--pf-color-primary); }
+  .dim { color: var(--pf-color-ink-muted); }
+  .cmd { color: var(--pf-color-ink); font-weight: 700; }
+
+  .docs { align-items: start; display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); grid-template-columns: 12rem minmax(0, 1fr); padding-bottom: var(--pf-space-8); }
+  .toc { position: sticky; top: var(--pf-space-5); }
+  .toc ul { display: grid; gap: 0; margin: var(--pf-space-2) 0 0; padding-inline-start: 2ch; }
+  .toc .eyebrow { color: var(--pf-color-ink-muted); }
+  .docs article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pf-space-7); max-width: 46rem; min-width: 0; }
+  .docs section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pf-space-4); min-width: 0; }
+  .docs section > p { max-width: 64ch; }
+  .docs section ul { display: grid; gap: var(--pf-space-2); margin: 0; padding-inline-start: 2ch; }
+  .pair { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .pair pre { border-radius: 0; }
+  .pair pre:first-child { border-bottom: 0; border-radius: var(--pf-radius-md) var(--pf-radius-md) 0 0; }
+  .pair pre:last-child { background: var(--pf-color-surface); border-radius: 0 0 var(--pf-radius-md) var(--pf-radius-md); }
+  .scroll { border: 1px solid var(--pf-color-border); border-radius: var(--pf-radius-md); overflow-x: auto; }
+  .scroll table { min-width: 34rem; }
+  .scroll tr:last-child td { border-bottom: 0; }
+  .scroll td:first-child, .scroll td:nth-child(2) { white-space: nowrap; }
+  td code, p code, li code, summary code { color: var(--pf-color-ink); overflow-wrap: anywhere; }
+  td:first-child code { white-space: nowrap; }
+  .term { min-width: 0; }
+  .top > * { min-width: 0; max-width: 100%; }
+  details p { color: var(--pf-color-ink-muted); max-width: 64ch; }
+  details pre { margin-top: var(--pf-space-3); }
+  .codes { display: grid; gap: var(--pf-space-1) var(--pf-space-5); grid-template-columns: auto 1fr; margin: 0; }
+  .codes dt { color: var(--pf-color-ink); font-weight: 700; }
+  .codes dd { color: var(--pf-color-ink-muted); }
+  .site-footer { border-top: 1px solid var(--pf-color-border); color: var(--pf-color-ink-muted); padding-block: var(--pf-space-5); }
+
+  @media (max-width: 52rem) {
+    .docs { grid-template-columns: minmax(0, 1fr); }
+    .toc { border: 1px solid var(--pf-color-border); border-radius: var(--pf-radius-md); padding: var(--pf-space-3) var(--pf-space-4); position: static; }
+    .toc ul { gap: 0 var(--pf-space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .term-title { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container cluster" data-justify="between">
+    <div class="cluster">
+      <a class="brand" href="#top"><b>~/</b>zap</a>
+      <span class="badge">v1.4.2</span>
+    </div>
+    <nav class="cluster" aria-label="Project">
+      <a href="#install">install</a>
+      <a href="#options">options</a>
+      <a href="#next">source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <div class="top stack" data-space="lg">
+    <div class="stack">
+      <h1>deploy a static site to your own server over ssh</h1>
+      <p class="lede">zap uploads a build folder, switches one symlink and exits. releases are atomic, rollback is instant, and nothing runs on the server afterwards.</p>
+    </div>
+    <div class="card term">
+      <span class="term-title" aria-hidden="true">you@laptop: ~/site</span>
+      <pre aria-label="Install zap and run a first deploy"><code><span class="p">$</span> <span class="cmd">npm i -g zap-deploy</span>
+added 14 packages in 2s
+
+<span class="p">$</span> <span class="cmd">zap deploy ./dist deploy@203.0.113.7</span>
+connect   deploy@203.0.113.7:22       <span class="ok">ok</span>
+upload    214 files, 3.8 MB in 2.1s   <span class="ok">ok</span>
+release   releases/20270312-142233    <span class="ok">ok</span>
+link      current -> 20270312-142233  <span class="ok">ok</span>
+prune     kept 5, removed 1           <span class="ok">ok</span>
+<span class="ok">deployed in 3.4s</span></code></pre>
+    </div>
+  </div>
+
+  <div class="docs">
+    <nav class="toc" aria-label="On this page">
+      <p class="eyebrow">on this page</p>
+      <ul>
+        <li><a href="#what">what it is</a></li>
+        <li><a href="#install">install</a></li>
+        <li><a href="#deploy">deploy</a></li>
+        <li><a href="#rollback">roll back</a></li>
+        <li><a href="#releases">releases</a></li>
+        <li><a href="#options">options</a></li>
+        <li><a href="#trouble">troubleshooting</a></li>
+        <li><a href="#next">next steps</a></li>
+      </ul>
+    </nav>
+
+    <article>
+      <section id="what">
+        <h2>what it is</h2>
+        <p>zap is a command line tool for one job: put a folder of static files on a machine you control and make it live without a half-updated moment in between.</p>
+        <ul>
+          <li>one command: <code>zap deploy ./dist user@host</code></li>
+          <li>atomic: visitors see the old release or the new one, never a mix</li>
+          <li>instant rollback: <code>zap rollback</code> repoints one symlink</li>
+          <li>keeps the last 5 releases, removes older ones</li>
+          <li>no daemon, no agent, no open port besides ssh</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>install</h2>
+        <p>requires node 20 or newer on your machine. the server needs sshd and <code>tar</code>, nothing else.</p>
+        <div class="pair">
+          <pre><code><span class="p">$</span> <span class="cmd">npm i -g zap-deploy</span></code></pre>
+          <pre><code><span class="p">$</span> <span class="cmd">zap --version</span>
+zap 1.4.2</code></pre>
+        </div>
+      </section>
+
+      <section id="deploy">
+        <h2>deploy</h2>
+        <p>build your site, then point zap at the output folder and the server. the default target path is <code>/var/www/site</code>.</p>
+        <div class="pair">
+          <pre><code><span class="p">$</span> <span class="cmd">zap deploy ./dist deploy@203.0.113.7</span></code></pre>
+          <pre><code>upload    214 files, 3.8 MB in 2.1s   <span class="ok">ok</span>
+link      current -> 20270312-142233  <span class="ok">ok</span>
+<span class="ok">deployed in 3.4s</span></code></pre>
+        </div>
+        <p>the files land in a new timestamped folder. only when the upload has finished does zap swap the <code>current</code> symlink, with a single <code>rename(2)</code>.</p>
+        <pre><code>/var/www/site
+├── current -> releases/20270312-142233
+└── releases
+    ├── 20270312-142233   <span class="ok">live</span>
+    ├── 20270311-093015
+    ├── 20270309-171902
+    ├── 20270305-110447
+    └── 20270301-084120</code></pre>
+        <p>point your web server's root at <code>/var/www/site/current</code> once. you never touch it again.</p>
+      </section>
+
+      <section id="rollback">
+        <h2>roll back</h2>
+        <p>a bad deploy is one command from gone. rollback uploads nothing; it relinks <code>current</code> to the release before it.</p>
+        <div class="pair">
+          <pre><code><span class="p">$</span> <span class="cmd">zap rollback deploy@203.0.113.7</span></code></pre>
+          <pre><code>current   releases/20270312-142233
+previous  releases/20270311-093015
+link      current -> 20270311-093015  <span class="ok">ok</span>
+<span class="ok">rolled back in 0.3s</span></code></pre>
+        </div>
+        <p>to jump further back, name the release: <code>zap rollback user@host --to 20270309-171902</code>.</p>
+      </section>
+
+      <section id="releases">
+        <h2>releases</h2>
+        <p>zap keeps the last 5 releases and prunes the rest after each successful deploy. list what is on the server:</p>
+        <div class="pair">
+          <pre><code><span class="p">$</span> <span class="cmd">zap releases deploy@203.0.113.7</span></code></pre>
+          <pre><code>20270312-142233  3.8 MB  2m ago   <span class="ok">live</span>
+20270311-093015  3.8 MB  1d ago
+20270309-171902  3.7 MB  3d ago
+20270305-110447  3.7 MB  7d ago
+20270301-084120  3.5 MB  11d ago</code></pre>
+        </div>
+      </section>
+
+      <section id="options">
+        <h2>options</h2>
+        <p>flags go after the host. the same keys work in a <code>zap.json</code> next to your build.</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">flag</th><th scope="col">default</th><th scope="col">what it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--path</code></td><td>/var/www/site</td><td>directory on the server that holds <code>current</code> and <code>releases</code></td></tr>
+              <tr><td><code>--keep</code></td><td>5</td><td>number of releases to keep after a deploy</td></tr>
+              <tr><td><code>--port</code></td><td>22</td><td>ssh port</td></tr>
+              <tr><td><code>--identity</code></td><td>ssh-agent</td><td>private key file to use instead of the agent</td></tr>
+              <tr><td><code>--exclude</code></td><td>none</td><td>glob to leave out of the upload; repeatable</td></tr>
+              <tr><td><code>--dry-run</code></td><td>off</td><td>print every step, change nothing on the server</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>exit codes</h3>
+        <dl class="codes">
+          <dt>0</dt><dd>deployed, or rolled back</dd>
+          <dt>1</dt><dd>bad arguments or missing build folder</dd>
+          <dt>2</dt><dd>ssh connection or authentication failed</dd>
+          <dt>3</dt><dd>upload failed; <code>current</code> was not changed</dd>
+        </dl>
+      </section>
+
+      <section id="trouble">
+        <h2>troubleshooting</h2>
+        <div>
+          <details class="accordion" open>
+            <summary><code>Permission denied (publickey)</code></summary>
+            <p>zap uses your normal ssh setup. if <code>ssh user@host</code> fails, zap will too. load your key with <code>ssh-add</code> or pass <code>--identity ~/.ssh/id_ed25519</code>.</p>
+          </details>
+          <details class="accordion">
+            <summary><code>mkdir: cannot create directory: Permission denied</code></summary>
+            <p>the deploy user must own the target path. run this once on the server:</p>
+            <pre><code><span class="p">$</span> <span class="cmd">sudo chown -R deploy: /var/www/site</span></code></pre>
+          </details>
+          <details class="accordion">
+            <summary>the deploy succeeds but the site shows old files</summary>
+            <p>your web server is pointed at a release folder, not at the symlink. set its root to <code>/var/www/site/current</code> and reload it once.</p>
+          </details>
+          <details class="accordion">
+            <summary><code>current exists and is not a symlink</code></summary>
+            <p>an earlier tool left a real directory there. move it aside and deploy again; zap never deletes a directory it did not create.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="next">
+        <h2>next steps</h2>
+        <ul>
+          <li>try <code>--dry-run</code> against your server before the first real deploy</li>
+          <li>add <code>zap deploy ./dist user@host</code> as the last step of your ci job</li>
+          <li>read the source: one file, about 400 lines, MIT licensed</li>
+        </ul>
+        <div class="card term">
+          <span class="term-title" aria-hidden="true">install, then ship</span>
+          <pre aria-label="Install command"><code><span class="p">$</span> <span class="cmd">npm i -g zap-deploy</span>
+<span class="p">$</span> <span class="cmd">zap deploy ./dist user@host</span></code></pre>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container cluster" data-justify="between">
+    <p>zap 1.4.2, MIT license</p>
+    <p>exit 0</p>
+  </div>
+</footer>
+</body>
+</html>

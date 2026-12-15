@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-look="split">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly: invoicing for freelancers, sent in 40 seconds</title>
+<meta name="description" content="Ledgerly lets freelance designers and developers send an invoice in 40 seconds, get paid by card or bank transfer, and stop chasing late payers. 14-day free trial, no card needed, then 9 dollars a month.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  /* The page draws its own panel inside .split, so the canvas stays plain. */
+  body { background: var(--pf-color-canvas); }
+  body::before { display: none; }
+
+  .topbar { padding-block: var(--pf-space-4); }
+  .wordmark { align-items: center; color: var(--pf-color-ink); display: inline-flex; font-size: var(--pf-text-lg); font-weight: 800; gap: var(--pf-space-2); letter-spacing: -0.02em; text-decoration: none; }
+  .wordmark svg { block-size: 1.6rem; color: var(--pf-color-primary); inline-size: 1.6rem; }
+  .topnav { gap: var(--pf-space-2) var(--pf-space-5); }
+  .topnav a { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); font-weight: 600; padding-block: var(--pf-space-2); text-decoration: none; }
+  .topnav a:hover { color: var(--pf-color-primary); }
+
+  .hero { align-items: stretch; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem); }
+  .hero-copy { align-self: center; display: flex; flex-direction: column; gap: var(--pf-space-5); }
+  .hero-copy h1 { margin-block-start: calc(var(--pf-space-3) * -1); }
+  .lede { color: var(--pf-color-ink-muted); font-size: var(--pf-text-lg); max-inline-size: 32rem; }
+
+  .trial { max-inline-size: 30rem; }
+  .trial-row { display: grid; gap: var(--pf-space-3); }
+  .trial input { min-block-size: 3.2rem; }
+  .trial button { min-block-size: 3.2rem; padding-inline: var(--pf-space-5); }
+  .trial-note { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); margin-block-start: var(--pf-space-2); }
+  @media (min-width: 30rem) {
+    .trial-row { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+
+  .checks { display: grid; gap: var(--pf-space-2); list-style: none; margin: 0; padding: 0; }
+  .checks li { align-items: start; display: grid; gap: var(--pf-space-3); grid-template-columns: 1.35rem 1fr; }
+  .checks svg { block-size: 1.35rem; color: var(--pf-color-primary); inline-size: 1.35rem; margin-block-start: 0.15rem; }
+
+  .panel { align-items: center; background: var(--pf-color-primary); border-radius: var(--pf-radius-lg); color: var(--pf-color-on-primary); display: flex; justify-content: center; min-block-size: clamp(22rem, 46vw, 36rem); overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); position: relative; }
+  .panel::before, .panel::after { background: var(--pf-color-on-primary); border-radius: 50%; content: ""; opacity: 0.1; position: absolute; }
+  .panel::before { block-size: 18rem; inline-size: 18rem; inset-block-start: -6rem; inset-inline-end: -5rem; }
+  .panel::after { block-size: 12rem; inline-size: 12rem; inset-block-end: -4rem; inset-inline-start: -3rem; }
+  .invoice { background: var(--pf-color-surface); border-radius: var(--pf-radius-md); box-shadow: var(--pf-shadow-md); color: var(--pf-color-ink); display: grid; gap: var(--pf-space-4); inline-size: min(100%, 22rem); padding: var(--pf-space-5); position: relative; rotate: -2deg; z-index: 1; }
+  .invoice-head { align-items: start; display: flex; justify-content: space-between; }
+  .invoice-head strong { display: block; }
+  .invoice small { font-size: var(--pf-text-sm); }
+  .invoice dl { display: grid; gap: var(--pf-space-2); margin: 0; }
+  .invoice dl div { border-block-end: 1px solid var(--pf-color-border); display: flex; gap: var(--pf-space-3); justify-content: space-between; padding-block-end: var(--pf-space-2); }
+  .invoice dt { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+  .invoice dd { font-size: var(--pf-text-sm); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .invoice-total { align-items: baseline; display: flex; justify-content: space-between; }
+  .invoice-total b { font-size: var(--pf-text-xl); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .paid { background: var(--pf-color-surface-raised); border-radius: var(--pf-radius-pill); color: var(--pf-color-primary); font-size: var(--pf-text-sm); font-weight: 700; padding: 0.2rem 0.7rem; }
+  .invoice-foot { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+
+  .narrow { margin-inline: auto; max-inline-size: 50rem; }
+  .block { border-block-start: 1px solid var(--pf-color-border); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .block > h2 { margin-block-end: var(--pf-space-3); max-inline-size: 22ch; }
+  .block > .intro { color: var(--pf-color-ink-muted); margin-block-end: var(--pf-space-6); max-inline-size: 36rem; }
+
+  .proof { padding-block: var(--pf-space-6); }
+  .proof .stat > span:last-child { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+
+  .features { gap: var(--pf-space-6) var(--pf-space-7); }
+  .feature { align-content: start; display: grid; gap: var(--pf-space-2); }
+  .feature svg { block-size: 1.75rem; color: var(--pf-color-primary); inline-size: 1.75rem; margin-block-end: var(--pf-space-1); }
+  .feature p { color: var(--pf-color-ink-muted); }
+
+  .how { counter-reset: how; display: grid; gap: var(--pf-space-5); list-style: none; margin: 0; padding: 0; }
+  .how li { align-items: start; counter-increment: how; display: grid; gap: var(--pf-space-4); grid-template-columns: 2.5rem 1fr; }
+  .how li::before { align-items: center; background: var(--pf-color-surface-raised); border-radius: 50%; block-size: 2.5rem; color: var(--pf-color-primary); content: counter(how); display: flex; font-weight: 800; inline-size: 2.5rem; justify-content: center; }
+  .how h3 { margin-block-end: var(--pf-space-1); }
+  .how p { color: var(--pf-color-ink-muted); }
+
+  .quote { border: 0; color: var(--pf-color-ink); padding: 0; }
+  .quote p { font-size: var(--pf-text-xl); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+  .quote footer { color: var(--pf-color-ink-muted); margin-block-start: var(--pf-space-4); }
+
+  .price { align-items: center; display: grid; gap: var(--pf-space-5); }
+  .price-figure { align-items: baseline; display: flex; gap: var(--pf-space-2); }
+  .price-figure b { font-size: var(--pf-text-display); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .price-figure span { color: var(--pf-color-ink-muted); }
+  .price ul { display: grid; gap: var(--pf-space-2); margin: 0; padding-inline-start: 1.2rem; }
+  @media (min-width: 40rem) {
+    .price { grid-template-columns: auto 1fr; gap: var(--pf-space-7); }
+  }
+
+  .faq summary { padding-block: var(--pf-space-2); }
+  .faq details p { color: var(--pf-color-ink-muted); max-inline-size: 60ch; padding-block-end: var(--pf-space-2); }
+
+  .closing { display: grid; gap: var(--pf-space-4); justify-items: start; }
+  .closing p { color: var(--pf-color-ink-muted); }
+  .closing .button { min-block-size: 3.2rem; padding-inline: var(--pf-space-6); }
+
+  .foot { border-block-start: 1px solid var(--pf-color-border); color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); padding-block: var(--pf-space-5); }
+  .foot a { color: inherit; padding-block: var(--pf-space-1); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="topbar cluster" data-justify="between">
+    <a class="wordmark" href="#top" aria-label="Ledgerly home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l6 6v18H8z"/><path d="M13 21l3 3 5-7"/></svg>
+      Ledgerly
+    </a>
+    <nav class="cluster topnav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="split hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Invoicing for freelancers</p>
+        <h1 id="headline">Send the invoice in 40 seconds</h1>
+        <p class="lede">Pick a client, type the amount, hit send. You get paid by card or bank transfer, and Ledgerly does the chasing for you.</p>
+
+        <form class="trial" id="start" action="#start" method="post">
+          <label for="email">Work email</label>
+          <div class="trial-row">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourstudio.com" required>
+            <button type="submit">Start free trial</button>
+          </div>
+          <p class="trial-note">We create your account and open your first invoice. No card needed.</p>
+        </form>
+
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>14 days free, every feature included</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Clients pay by card or bank transfer</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Then 9 dollars a month. Cancel in two clicks.</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="invoice" role="img" aria-label="A sample Ledgerly invoice for 2,400 dollars, marked paid by card two days after it was sent">
+          <div class="invoice-head">
+            <div><strong>Invoice 0042</strong><small>Mara Okafor Design</small></div>
+            <span class="paid">Paid</span>
+          </div>
+          <dl>
+            <div><dt>Brand refresh, phase 2</dt><dd>$1,800.00</dd></div>
+            <div><dt>Icon set, 24 icons</dt><dd>$600.00</dd></div>
+          </dl>
+          <div class="invoice-total"><span>Total</span><b>$2,400.00</b></div>
+          <p class="invoice-foot">Sent Monday 9:14. Paid by card Wednesday.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="narrow">
+
+      <section class="block proof" aria-label="Ledgerly in numbers">
+        <div class="grid" data-columns="3">
+          <div class="stat"><span>From blank to sent</span><strong>40 sec</strong><span>client, amount, send</span></div>
+          <div class="stat"><span>Free trial</span><strong>14 days</strong><span>no card to start</span></div>
+          <div class="stat"><span>After the trial</span><strong>$9</strong><span>a month, one plan</span></div>
+        </div>
+      </section>
+
+      <section class="block" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Less admin between you and your money</h2>
+        <p class="intro">You became a freelancer to design and build. Ledgerly keeps the paperwork to under a minute a job.</p>
+        <div class="grid features" data-columns="2">
+          <div class="feature">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="15" r="9"/><path d="M14 10v5l3 2M11 3h6"/></svg>
+            <h3>Invoice before the call ends</h3>
+            <p>Saved clients, saved rates and your last line items are one tap away. Most invoices take three fields.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3"/><path d="M3 11h22M7 17h5"/></svg>
+            <h3>Get paid the way your client prefers</h3>
+            <p>Every invoice carries a pay button for cards and your bank details for transfers. No account needed on their side.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V12a7 7 0 0 1 14 0v8l2 2H5zM11.500 25h5"/></svg>
+            <h3>Stop writing the awkward email</h3>
+            <p>Automatic reminders go out 3 days before the due date, on the day, and 7 days after. They stop the moment you are paid.</p>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23V5M4 23h20M9 18v-5M14 18V9M19 18v-7"/></svg>
+            <h3>Know what is owed at a glance</h3>
+            <p>One screen shows what is sent, seen, overdue and paid, so the end of the month holds no surprises.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <p class="intro">Three steps, and the third one happens without you.</p>
+        <ol class="how">
+          <li><div><h3>Add your client once</h3><p>Name, email and your usual rate. Ledgerly remembers them for next time.</p></div></li>
+          <li><div><h3>Send the invoice</h3><p>Type the amount, check the preview, press send. Your client gets a clean page with a pay button.</p></div></li>
+          <li><div><h3>Watch it get paid</h3><p>You see when it is opened and when it is paid. If it runs late, the reminders go out on their own.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="block" aria-label="What a customer says">
+        <blockquote class="quote">
+          <p>"I used to do invoices on Sunday night. Now I send them from the train before I am home from the client."</p>
+          <footer>Jonas Brandt, freelance front-end developer</footer>
+        </blockquote>
+      </section>
+
+      <section class="block" id="pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">One plan, one price</h2>
+        <p class="intro">Free for 14 days. If you stay, it costs less than one coffee meeting a month.</p>
+        <div class="card price">
+          <div>
+            <p class="price-figure"><b>$9</b><span>per month</span></p>
+          </div>
+          <ul>
+            <li>Unlimited invoices and clients</li>
+            <li>Card and bank transfer payments</li>
+            <li>Automatic payment reminders</li>
+            <li>No card needed for the trial</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions before you start</h2>
+        <details class="accordion" open>
+          <summary>What happens when the 14 days are up?</summary>
+          <p>We ask whether you want to continue at 9 dollars a month. If you do nothing, your account pauses. Nothing is charged, because we never had your card.</p>
+        </details>
+        <details class="accordion">
+          <summary>Do my clients need a Ledgerly account?</summary>
+          <p>No. They open a link, see the invoice, and pay by card or copy your bank details. That is the whole experience on their side.</p>
+        </details>
+        <details class="accordion">
+          <summary>Can I turn reminders off for one client?</summary>
+          <p>Yes. Reminders are on by default and can be switched off per client or per invoice.</p>
+        </details>
+      </section>
+
+      <section class="block closing" aria-labelledby="closing-title">
+        <h2 id="closing-title">Your next invoice could be out in 40 seconds</h2>
+        <p>Start the 14-day trial with just an email address.</p>
+        <a class="button" href="#start">Start free trial</a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot cluster" data-justify="between">
+    <span>Ledgerly. Invoicing for people who work for themselves.</span>
+    <a href="mailto:hello@ledgerly.example">hello@ledgerly.example</a>
+  </footer>
+
+</div>
+</body>
+</html>

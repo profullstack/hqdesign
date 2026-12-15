@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courier Ops: fleet status</title>
+<meta name="description" content="Courier Ops status board for a fleet of 48 sidewalk delivery robots: robots online, deliveries today, delivery time, battery health, robot states and recent events.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  body { font-size: var(--pf-text-sm); line-height: 1.45; }
+  .container { max-width: 84rem; padding-inline: clamp(0.75rem, 2vw, 1.5rem); }
+  .app-header { background: var(--pf-color-surface); border-bottom: 1px solid var(--pf-color-border); padding-block: var(--pf-space-2); }
+  .app-header h1 { font-size: var(--pf-text-md); letter-spacing: -0.01em; line-height: 1.2; }
+  .mark { color: var(--pf-color-primary); height: 1.4rem; width: 1.4rem; }
+  .label { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .segmented > label { font-size: var(--pf-text-xs); padding: 0.4rem 0.75rem; }
+  .live { align-items: center; display: inline-flex; gap: var(--pf-space-2); }
+  .live::before { background: var(--pf-color-success); border-radius: 50%; content: ""; height: 0.5rem; width: 0.5rem; }
+
+  main { display: grid; gap: var(--pf-space-3); grid-template-columns: minmax(0, 1fr); padding-block: var(--pf-space-3) var(--pf-space-6); }
+  .tiles { display: grid; gap: var(--pf-space-3); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card { border-radius: var(--pf-radius-sm); box-shadow: none; padding: var(--pf-space-3) var(--pf-space-4); }
+  .stat > :first-child { font-size: var(--pf-text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .stat > strong { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+  .stat > strong small { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); font-weight: 600; letter-spacing: 0; margin-inline-start: 0.15em; }
+  .stat [data-trend] { font-size: var(--pf-text-xs); }
+
+  .cols { align-items: start; display: grid; gap: var(--pf-space-3); grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .side { display: grid; gap: var(--pf-space-3); grid-template-columns: minmax(0, 1fr); }
+  .panel { display: grid; gap: var(--pf-space-3); grid-template-columns: minmax(0, 1fr); }
+  .panel-head { align-items: center; display: flex; flex-wrap: wrap; gap: var(--pf-space-2) var(--pf-space-3); justify-content: space-between; }
+  .panel h2 { font-size: var(--pf-text-sm); letter-spacing: 0.06em; text-transform: uppercase; }
+  .badge { font-size: var(--pf-text-xs); padding: 0.1rem 0.5rem; white-space: nowrap; }
+  .scroll { margin-inline: calc(var(--pf-space-4) * -1); overflow-x: auto; }
+  table { font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.42rem var(--pf-space-4); vertical-align: middle; white-space: nowrap; }
+  thead th { background: transparent; color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  tbody th { font-family: var(--pf-font-mono); font-size: var(--pf-text-sm); font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tr[data-fault] > * { background: color-mix(in srgb, var(--pf-color-danger) 9%, transparent); }
+  .num { text-align: end; }
+  .cell-note { color: var(--pf-color-ink-muted); }
+  .batt { align-items: center; display: inline-flex; gap: var(--pf-space-2); }
+  .batt i { background: color-mix(in srgb, var(--pf-color-ink) 14%, transparent); border-radius: var(--pf-radius-pill); display: block; height: 0.4rem; overflow: hidden; width: 4rem; }
+  .batt i::before { background: var(--pf-color-success); content: ""; display: block; height: 100%; width: calc(var(--v) * 1%); }
+  .batt[data-tone="warning"] i::before { background: var(--pf-color-warning); }
+  .batt[data-tone="danger"] i::before { background: var(--pf-color-danger); }
+  .batt span { min-width: 2.6em; text-align: end; }
+  .foot { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); }
+
+  .rings { display: grid; gap: var(--pf-space-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rings div { display: grid; gap: var(--pf-space-2); justify-items: center; text-align: center; }
+  .ring { --pf-ring: 4.4rem; }
+  .rings small { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); line-height: 1.3; }
+  .timeline { gap: var(--pf-space-3); }
+  .timeline > li::before { block-size: 0.8rem; inline-size: 0.8rem; inset-inline-start: calc(-0.4rem - 1px); }
+  .timeline strong { font-weight: 620; }
+  .timeline span { color: var(--pf-color-ink-muted); }
+  .timeline b { font-size: var(--pf-text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  .timeline [data-tone="danger"] b { color: var(--pf-color-danger); }
+  .timeline [data-tone="success"] b { color: var(--pf-color-success); }
+  .timeline [data-tone="warning"] b { color: var(--pf-color-warning); }
+  .timeline [data-tone="info"] b { color: var(--pf-color-info); }
+
+  @media (max-width: 68rem) {
+    .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 44rem) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { padding: var(--pf-space-3); }
+    .scroll { margin-inline: calc(var(--pf-space-3) * -1); }
+    th, td { padding-inline: var(--pf-space-2); }
+    th:first-child, td:first-child { padding-inline-start: var(--pf-space-3); }
+    .opt { display: none; }
+    .batt i { display: none; }
+    .batt span { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="container cluster" data-justify="between">
+    <div class="cluster">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="10" rx="2"/><circle cx="8" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/><path d="M9 10h.01M15 10h.01M12 6V3"/></svg>
+      <h1>Courier Ops</h1>
+      <span class="badge" data-tone="success">Production</span>
+      <span class="label live opt">Live &middot; updated 6 s ago</span>
+    </div>
+    <fieldset class="segmented" aria-label="Time range">
+      <legend class="sr-only">Time range</legend>
+      <label><input type="radio" name="range" value="1h">1 h</label>
+      <label><input type="radio" name="range" value="today" checked>Today</label>
+      <label><input type="radio" name="range" value="7d">7 d</label>
+    </fieldset>
+  </div>
+</header>
+
+<main class="container">
+  <section class="tiles" aria-label="Fleet summary">
+    <div class="card stat">
+      <span>Robots online</span>
+      <strong>46<small>/ 48</small></strong>
+      <span data-trend="down">2 in fault since 14:02</span>
+    </div>
+    <div class="card stat">
+      <span>Deliveries today</span>
+      <strong>1,312</strong>
+      <span data-trend="up">8.4 % vs last Tuesday</span>
+    </div>
+    <div class="card stat">
+      <span>Avg delivery time</span>
+      <strong>17.4<small>min</small></strong>
+      <span data-trend="up">1.2 min faster than 7 d avg</span>
+    </div>
+    <div class="card stat">
+      <span>Battery health</span>
+      <strong>91<small>% avg</small></strong>
+      <span data-trend="down">3 packs below 80 %</span>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="card panel" aria-labelledby="robots-title">
+      <div class="panel-head">
+        <h2 id="robots-title">Robots</h2>
+        <div class="cluster" aria-label="Robots by state">
+          <span class="badge" data-tone="danger">2 fault</span>
+          <span class="badge" data-tone="success">29 delivering</span>
+          <span class="badge" data-tone="warning">9 charging</span>
+          <span class="badge">8 idle</span>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Robot</th><th scope="col">Zone</th><th scope="col">Battery</th><th scope="col">State</th><th scope="col" class="opt">Detail</th><th scope="col" class="num">Last ping</th></tr>
+          </thead>
+          <tbody>
+            <tr data-fault><th scope="row">CR-31</th><td>Harbor</td><td><span class="batt" data-tone="warning" style="--v:41"><i></i><span>41 %</span></span></td><td><span class="badge" data-tone="danger">Fault</span></td><td class="opt cell-note">Drive motor stall, Pier 4</td><td class="num">4 min ago</td></tr>
+            <tr data-fault><th scope="row">CR-07</th><td>Market</td><td><span class="batt" data-tone="danger" style="--v:12"><i></i><span>12 %</span></span></td><td><span class="badge" data-tone="danger">Fault</span></td><td class="opt cell-note">Battery cut-off, stopped</td><td class="num">9 min ago</td></tr>
+            <tr><th scope="row">CR-12</th><td>Harbor</td><td><span class="batt" style="--v:78"><i></i><span>78 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8841, 0.6 km left</td><td class="num">3 s ago</td></tr>
+            <tr><th scope="row">CR-44</th><td>Centrum</td><td><span class="batt" style="--v:64"><i></i><span>64 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8846, 1.4 km left</td><td class="num">5 s ago</td></tr>
+            <tr><th scope="row">CR-03</th><td>Centrum</td><td><span class="batt" style="--v:52"><i></i><span>52 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8843, 0.2 km left</td><td class="num">2 s ago</td></tr>
+            <tr><th scope="row">CR-19</th><td>University</td><td><span class="batt" data-tone="warning" style="--v:33"><i></i><span>33 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8839, 0.9 km left</td><td class="num">6 s ago</td></tr>
+            <tr><th scope="row">CR-09</th><td>Market</td><td><span class="batt" style="--v:71"><i></i><span>71 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8844, 1.0 km left</td><td class="num">4 s ago</td></tr>
+            <tr><th scope="row">CR-28</th><td>Northbank</td><td><span class="batt" style="--v:59"><i></i><span>59 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8842, 0.4 km left</td><td class="num">9 s ago</td></tr>
+            <tr><th scope="row">CR-35</th><td>Centrum</td><td><span class="batt" style="--v:45"><i></i><span>45 %</span></span></td><td><span class="badge" data-tone="success">Delivering</span></td><td class="opt cell-note">Run 8845, 1.7 km left</td><td class="num">3 s ago</td></tr>
+            <tr><th scope="row">CR-26</th><td>Northbank</td><td><span class="batt" data-tone="warning" style="--v:27"><i></i><span>27 %</span></span></td><td><span class="badge" data-tone="warning">Charging</span></td><td class="opt cell-note">Dock N2, 48 min to full</td><td class="num">11 s ago</td></tr>
+            <tr><th scope="row">CR-38</th><td>Market</td><td><span class="batt" style="--v:57"><i></i><span>57 %</span></span></td><td><span class="badge" data-tone="warning">Charging</span></td><td class="opt cell-note">Dock M1, 29 min to full</td><td class="num">8 s ago</td></tr>
+            <tr><th scope="row">CR-41</th><td>Harbor</td><td><span class="batt" data-tone="danger" style="--v:18"><i></i><span>18 %</span></span></td><td><span class="badge" data-tone="warning">Charging</span></td><td class="opt cell-note">Dock H3, 71 min to full</td><td class="num">12 s ago</td></tr>
+            <tr><th scope="row">CR-15</th><td>Northbank</td><td><span class="batt" style="--v:96"><i></i><span>96 %</span></span></td><td><span class="badge">Idle</span></td><td class="opt cell-note">Waiting at hub, 7 min</td><td class="num">4 s ago</td></tr>
+            <tr><th scope="row">CR-22</th><td>University</td><td><span class="batt" style="--v:88"><i></i><span>88 %</span></span></td><td><span class="badge">Idle</span></td><td class="opt cell-note">Waiting at hub, 2 min</td><td class="num">7 s ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot">14 of 48 robots, faults first. Ping timeout is 60 s.</p>
+    </section>
+
+    <div class="side">
+      <section class="card panel" aria-labelledby="health-title">
+        <h2 id="health-title">Fleet health</h2>
+        <div class="rings">
+          <div><span class="ring" style="--value: 63" role="img" aria-label="Fleet charge 63 percent">63%</span><small>Fleet charge</small></div>
+          <div><span class="ring" data-tone="success" style="--value: 96" role="img" aria-label="On-time runs 96 percent">96%</span><small>On-time runs</small></div>
+          <div><span class="ring" data-tone="warning" style="--value: 73" role="img" aria-label="Daily target 73 percent">73%</span><small>Of 1,800 target</small></div>
+        </div>
+      </section>
+
+      <section class="card panel" aria-labelledby="events-title">
+        <div class="panel-head">
+          <h2 id="events-title">Recent events</h2>
+          <span class="label">Last 45 min</span>
+        </div>
+        <ol class="timeline">
+          <li data-tone="danger"><time>4 min ago</time><strong><b>Fault</b> CR-31 drive motor stall</strong><span>Harbor, Pier 4 crossing. Run 8841 moved to CR-12.</span></li>
+          <li data-tone="danger"><time>9 min ago</time><strong><b>Fault</b> CR-07 battery cut-off at 12 %</strong><span>Market, Kade St. Recovery crew sent, ETA 15 min.</span></li>
+          <li data-tone="info"><time>14 min ago</time><strong><b>Zone change</b> CR-44 Market to Centrum</strong><span>Rebalanced by dispatcher for lunch peak.</span></li>
+          <li data-tone="success"><time>21 min ago</time><strong><b>Run done</b> CR-03 run 8829</strong><span>14.2 min, 1.1 km, on time.</span></li>
+          <li data-tone="warning"><time>26 min ago</time><strong><b>Low battery</b> CR-26 sent to dock N2</strong><span>Arrived at 21 %, charging.</span></li>
+          <li data-tone="success"><time>33 min ago</time><strong><b>Run done</b> CR-19 run 8817</strong><span>19.6 min, 1.8 km, 2 min late.</span></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+
+  <section class="card panel" aria-labelledby="zones-title">
+    <div class="panel-head">
+      <h2 id="zones-title">Zones</h2>
+      <span class="label">5 zones &middot; 29 active runs &middot; 21 queued</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Zone</th><th scope="col" class="num">Robots</th><th scope="col" class="num">Runs</th><th scope="col" class="num opt">Avg time</th><th scope="col" class="num">Queue</th><th scope="col">Load</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Centrum</th><td class="num">14</td><td class="num">11</td><td class="num opt">16.1 min</td><td class="num">6 orders</td><td><span class="badge" data-tone="success">Normal</span></td></tr>
+          <tr><th scope="row">Harbor</th><td class="num">9</td><td class="num">5</td><td class="num opt">21.3 min</td><td class="num">9 orders</td><td><span class="badge" data-tone="warning">Backlog</span></td></tr>
+          <tr><th scope="row">Market</th><td class="num">8</td><td class="num">5</td><td class="num opt">15.8 min</td><td class="num">2 orders</td><td><span class="badge" data-tone="success">Normal</span></td></tr>
+          <tr><th scope="row">Northbank</th><td class="num">9</td><td class="num">4</td><td class="num opt">17.0 min</td><td class="num">3 orders</td><td><span class="badge" data-tone="success">Normal</span></td></tr>
+          <tr><th scope="row">University</th><td class="num">8</td><td class="num">4</td><td class="num opt">18.2 min</td><td class="num">1 order</td><td><span class="badge">Quiet</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-look="urgency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnotes Conf 2027: early-bird tickets, Austin, 14 and 15 May</title>
+<meta name="description" content="Fieldnotes Conf 2027 is a two-day, single-track conference for people who build developer tools. Austin, 14 and 15 May 2027. 400 seats. Early-bird tickets are 149 dollars until 31 January.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .strip { background: var(--pf-color-ink); color: var(--pf-color-canvas); font-size: var(--pf-text-sm); font-weight: 600; margin-block-start: 6px; padding-block: var(--pf-space-2); }
+  .strip .cluster { gap: var(--pf-space-2) var(--pf-space-3); }
+  .strip .badge { flex: none; }
+
+  .topbar { padding-block: var(--pf-space-4); }
+  .wordmark { color: var(--pf-color-ink); font-size: var(--pf-text-lg); font-weight: 900; letter-spacing: -0.02em; text-decoration: none; text-transform: uppercase; }
+  .wordmark span { color: var(--pf-color-ink-muted); font-weight: 600; }
+  .topnav { gap: var(--pf-space-2) var(--pf-space-5); }
+  .topnav a { color: var(--pf-color-ink); font-size: var(--pf-text-sm); font-weight: 700; padding-block: var(--pf-space-2); text-decoration: none; }
+  .topnav a:hover { text-decoration: underline; }
+
+  .hero { align-items: center; display: grid; gap: clamp(2.5rem, 6vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 5rem); }
+  .hero-copy { display: grid; gap: var(--pf-space-5); justify-items: start; }
+  .hero h1 { line-height: 0.98; }
+  .lede { font-size: var(--pf-text-lg); max-inline-size: 34rem; }
+  .cta { font-size: var(--pf-text-lg); min-block-size: 3.6rem; padding-inline: var(--pf-space-6); }
+  .cta-note { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+  @media (min-width: 56rem) {
+    .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  }
+  @media (max-width: 30rem) {
+    .cta { font-size: var(--pf-text-sm); inline-size: 100%; letter-spacing: 0; padding-inline: var(--pf-space-2); }
+  }
+
+  .ticket { display: grid; gap: var(--pf-space-4); justify-self: center; max-inline-size: 22rem; padding: 0; rotate: 3deg; inline-size: 100%; }
+  .ticket-top { display: grid; gap: var(--pf-space-2); padding: var(--pf-space-5) var(--pf-space-5) 0; }
+  .ticket-name { font-size: var(--pf-text-xl); font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
+  .ticket-meta { display: grid; gap: var(--pf-space-3); grid-template-columns: 1fr 1fr; margin: 0; padding-inline: var(--pf-space-5); }
+  .ticket-meta dt { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ticket-meta dd { font-weight: 800; }
+  .ticket-stub { align-items: center; border-block-start: 2px dashed var(--pf-color-ink); display: flex; gap: var(--pf-space-4); justify-content: space-between; padding: var(--pf-space-4) var(--pf-space-5); }
+  .ticket-stub b { font-size: var(--pf-text-xl); font-weight: 900; letter-spacing: -0.03em; }
+  .barcode { background: repeating-linear-gradient(90deg, var(--pf-color-ink) 0 3px, transparent 3px 5px, var(--pf-color-ink) 5px 6px, transparent 6px 10px, var(--pf-color-ink) 10px 14px, transparent 14px 16px); block-size: 2.6rem; flex: 1; max-inline-size: 9rem; }
+
+  .block { border-block-start: 2px solid var(--pf-color-ink); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .block h2 { font-weight: 900; letter-spacing: -0.03em; margin-block-end: var(--pf-space-5); text-transform: uppercase; }
+  .block h2 + .intro { margin-block: calc(var(--pf-space-3) * -1) var(--pf-space-6); max-inline-size: 38rem; }
+
+  .counts { border-block-start: 2px solid var(--pf-color-ink); padding-block: var(--pf-space-6); }
+  .counts .grid { gap: var(--pf-space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .counts .stat > strong { font-weight: 900; }
+  .counts .stat > span:first-child { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--pf-text-xs); font-weight: 700; }
+  @media (min-width: 48rem) {
+    .counts .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .gets { counter-reset: get; display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+  .gets li { align-items: baseline; border-block-end: 1px solid var(--pf-color-ink); counter-increment: get; display: grid; gap: var(--pf-space-1) var(--pf-space-5); grid-template-columns: 3rem 1fr; padding-block: var(--pf-space-4); }
+  .gets li:first-child { border-block-start: 1px solid var(--pf-color-ink); }
+  .gets li:last-child { border-block-end: 0; padding-block-end: 0; }
+  .gets li::before { content: counter(get, decimal-leading-zero); font-size: var(--pf-text-xl); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+  .gets h3 { margin-block-end: var(--pf-space-1); }
+  .gets p { color: var(--pf-color-ink-muted); max-inline-size: 60ch; }
+
+  .how { counter-reset: how; list-style: none; margin: 0; padding: 0; }
+  .how li { counter-increment: how; display: grid; gap: var(--pf-space-2); align-content: start; }
+  .how li::before { content: "Step " counter(how); font-size: var(--pf-text-xs); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+  .how p { color: var(--pf-color-ink-muted); }
+
+  .price { align-items: center; display: grid; gap: var(--pf-space-5); padding: clamp(1.5rem, 4vw, 2.5rem); }
+  .price-figure { align-items: baseline; display: flex; flex-wrap: wrap; gap: var(--pf-space-2) var(--pf-space-4); }
+  .price-figure b { font-size: var(--pf-text-display); font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; }
+  .price-figure s { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xl); font-weight: 700; }
+  .deadline { color: var(--pf-color-primary-hover); font-weight: 800; }
+  .price ul { display: grid; gap: var(--pf-space-1); margin: 0; padding-inline-start: 1.2rem; }
+  .price-side { display: grid; gap: var(--pf-space-3); justify-items: start; }
+  @media (min-width: 48rem) {
+    .price { grid-template-columns: 1fr auto; }
+  }
+
+  .voices .card { display: grid; gap: var(--pf-space-4); align-content: space-between; }
+  .voices blockquote { border: 0; color: var(--pf-color-ink); font-size: var(--pf-text-lg); font-weight: 700; line-height: 1.35; padding: 0; }
+  .voices footer { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); font-weight: 400; margin-block-start: var(--pf-space-3); }
+
+  .faq { max-inline-size: 46rem; }
+  .faq summary { padding-block: var(--pf-space-2); }
+  .faq details p { color: var(--pf-color-ink-muted); padding-block-end: var(--pf-space-2); }
+
+  .closing { display: grid; gap: var(--pf-space-4); justify-items: start; }
+  .closing h2 { font-size: var(--pf-text-display); line-height: 0.98; margin: 0; max-inline-size: 16ch; }
+  .closing p { font-size: var(--pf-text-lg); max-inline-size: 36rem; }
+
+  .foot { border-block-start: 2px solid var(--pf-color-ink); color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); padding-block: var(--pf-space-5); }
+  .foot a { color: inherit; padding-block: var(--pf-space-1); }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="container">
+    <div class="cluster">
+      <span class="badge" data-tone="danger">Early bird open</span>
+      <span>Tickets are $149 until 31 January. After that they are $249.</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <header class="topbar cluster" data-justify="between">
+    <a class="wordmark" href="#top">Fieldnotes <span>Conf 2027</span></a>
+    <nav class="cluster topnav" aria-label="Main">
+      <a href="#included">What you get</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Austin, Texas · 14 and 15 May 2027</p>
+        <h1>Two days for people who build dev tools</h1>
+        <p class="lede">22 speakers, one track, 400 seats. Early-bird tickets are $149 until 31 January, then the price goes to $249.</p>
+        <a class="button cta" href="#tickets">Buy early-bird ticket · $149</a>
+        <p class="cta-note">Lunch is included both days. One ticket covers everything.</p>
+      </div>
+
+      <div class="card ticket" role="img" aria-label="An early-bird ticket for Fieldnotes Conf 2027, Austin, 14 and 15 May, priced at 149 dollars">
+        <div class="ticket-top">
+          <span class="eyebrow">Admit one · both days</span>
+          <span class="ticket-name">Fieldnotes Conf 2027</span>
+        </div>
+        <dl class="ticket-meta">
+          <div><dt>When</dt><dd>14 + 15 May</dd></div>
+          <div><dt>Where</dt><dd>Austin, TX</dd></div>
+          <div><dt>Format</dt><dd>One track</dd></div>
+          <div><dt>Seats</dt><dd>400 total</dd></div>
+        </dl>
+        <div class="ticket-stub">
+          <b>$149</b>
+          <span class="barcode" aria-hidden="true"></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="counts" aria-label="The conference in numbers">
+      <div class="grid">
+        <div class="stat"><span>Speakers</span><strong>22</strong><span>all on one stage</span></div>
+        <div class="stat"><span>Track</span><strong>1</strong><span>nothing to miss</span></div>
+        <div class="stat"><span>Seats</span><strong>400</strong><span>and no more</span></div>
+        <div class="stat"><span>Days</span><strong>2</strong><span>Friday and Saturday</span></div>
+      </div>
+    </section>
+
+    <section class="block" id="included" aria-labelledby="included-title">
+      <h2 id="included-title">What your ticket gets you</h2>
+      <ol class="gets">
+        <li><div><h3>All 22 talks</h3><p>CLIs, editors, debuggers, build systems, docs and SDKs, from people who ship them for a living.</p></div></li>
+        <li><div><h3>One track, one room</h3><p>You never choose between two sessions. Everyone sees the same talks and argues about them at lunch.</p></div></li>
+        <li><div><h3>Lunch on both days</h3><p>Included in the price. You stay in the building and keep the conversation going.</p></div></li>
+        <li><div><h3>A room of 400 toolmakers</h3><p>Small enough to meet the person whose library you depend on. Big enough that you will not run out of people.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="how grid" data-columns="3">
+        <li><h3>Buy before 31 January</h3><p>Pay $149 instead of $249. The early-bird price ends at midnight Central Time.</p></li>
+        <li><h3>Get your ticket by email</h3><p>It arrives within a minute, with your name on it and a receipt your employer will accept.</p></li>
+        <li><h3>Show up on 14 May</h3><p>Doors open Friday morning in Austin. Bring a laptop if you want. Bring questions either way.</p></li>
+      </ol>
+    </section>
+
+    <section class="block" id="tickets" aria-labelledby="tickets-title">
+      <h2 id="tickets-title">Early-bird ticket</h2>
+      <div class="card price">
+        <div class="stack">
+          <p class="price-figure"><b>$149</b><s>$249</s></p>
+          <p class="deadline">Early-bird price ends 31 January. You save $100.</p>
+          <ul>
+            <li>Both days, 14 and 15 May 2027</li>
+            <li>All 22 talks, single track</li>
+            <li>Lunch included on both days</li>
+          </ul>
+        </div>
+        <div class="price-side">
+          <a class="button cta" href="#tickets">Buy early-bird ticket</a>
+          <p class="cta-note">400 seats in total, across both prices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block voices" aria-labelledby="voices-title">
+      <h2 id="voices-title">Why people are coming</h2>
+      <div class="grid" data-columns="2">
+        <figure class="card">
+          <blockquote>"One track means the hallway conversation is about the talk we all just watched. That is the whole reason I go to conferences."</blockquote>
+          <figcaption>Priya Raman, maintainer of an open source test runner</figcaption>
+        </figure>
+        <figure class="card">
+          <blockquote>"I build a CLI used by a few thousand people and I have never met ten of them in one room. 400 toolmakers for two days is hard to pass up."</blockquote>
+          <figcaption>Tomás Vidal, developer experience engineer</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details class="accordion" open>
+          <summary>What happens to the price after 31 January?</summary>
+          <p>It goes from $149 to $249 and stays there until the 400 seats are gone. There is no second discount later.</p>
+        </details>
+        <details class="accordion">
+          <summary>Is the conference really limited to 400 people?</summary>
+          <p>Yes. The room holds 400 and we sell 400 tickets, early-bird and regular combined.</p>
+        </details>
+        <details class="accordion">
+          <summary>What is included in the ticket?</summary>
+          <p>Entry on both days, every talk, and lunch on both days. Travel and hotel are not included.</p>
+        </details>
+        <details class="accordion">
+          <summary>Can my company pay?</summary>
+          <p>Yes. Your receipt arrives with the ticket and shows the company name you enter at checkout.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block closing" aria-labelledby="closing-title">
+      <span class="badge" data-tone="danger">Ends 31 January</span>
+      <h2 id="closing-title">$149 now. $249 in February.</h2>
+      <p>Same seat, same talks, same lunch. The only difference is the day you buy.</p>
+      <a class="button cta" href="#tickets">Buy early-bird ticket · $149</a>
+    </section>
+  </main>
+
+  <footer class="foot cluster" data-justify="between">
+    <span>Fieldnotes Conf 2027. Austin, Texas, 14 and 15 May.</span>
+    <a href="mailto:hello@fieldnotesconf.example">hello@fieldnotesconf.example</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-look="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen: 120 soundscapes for sleep and focus</title>
+<meta name="description" content="Lumen is a phone app with 120 soundscapes for sleep and focus. Timers, offline play and no account. Free with 12 sounds, 4 dollars a month for everything.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .site-header { padding-block: var(--pf-space-5); }
+  .brand { align-items: center; color: var(--pf-color-ink); display: inline-flex; font-size: var(--pf-text-lg); font-weight: 750; gap: var(--pf-space-2); letter-spacing: -0.02em; text-decoration: none; }
+  .brand svg { color: var(--pf-color-accent); height: 1.6rem; width: 1.6rem; }
+  .site-nav { gap: var(--pf-space-2) var(--pf-space-5); }
+  .site-nav a { color: var(--pf-color-ink); font-weight: 560; text-decoration: none; }
+  .site-nav a:hover { color: var(--pf-color-primary-hover); }
+
+  .hero { align-items: center; padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); text-align: center; }
+  .hero h1 { padding-block-end: 0.08em; }
+  .hero > .badge { align-self: center; }
+  .lede { font-size: var(--pf-text-lg); max-width: 34rem; }
+  .button.quiet { background: var(--pf-color-surface-raised); border: 1px solid var(--pf-color-border); color: var(--pf-color-ink); }
+  .button.quiet:hover { background: var(--pf-color-surface); color: var(--pf-color-ink); }
+  .button.big { font-size: var(--pf-text-md); padding: 0.85rem 1.5rem; }
+  .fine { font-size: var(--pf-text-sm); }
+
+  .player { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: clamp(1.25rem, 3.5vw, 2.5rem); }
+  .player h2 { font-size: var(--pf-text-lg); letter-spacing: -0.01em; }
+  .layers { display: grid; gap: var(--pf-space-3); list-style: none; margin: 0; padding: 0; }
+  .layers > li { background: var(--pf-color-surface); border: 1px solid var(--pf-color-border); border-radius: var(--pf-radius-md); padding: var(--pf-space-3) var(--pf-space-4); }
+  .glyph { align-items: center; background: var(--pf-color-surface-raised); border-radius: var(--pf-radius-pill); color: var(--pf-color-accent); display: inline-flex; height: 2.6rem; justify-content: center; width: 2.6rem; }
+  .glyph svg { height: 1.3rem; width: 1.3rem; }
+  .layers strong { font-weight: 650; }
+  .level { align-items: end; display: inline-flex; gap: 3px; height: 1.6rem; }
+  .level i { background: var(--pf-color-primary); border-radius: var(--pf-radius-pill); display: block; opacity: 0.35; width: 4px; }
+  .level i.on { opacity: 1; }
+  .level i:nth-child(1) { height: 30%; } .level i:nth-child(2) { height: 45%; } .level i:nth-child(3) { height: 60%; }
+  .level i:nth-child(4) { height: 75%; } .level i:nth-child(5) { height: 90%; } .level i:nth-child(6) { height: 100%; }
+  .timer { align-content: start; display: grid; gap: var(--pf-space-5); }
+  .timer .segmented { justify-self: start; }
+  .countdown { font-size: clamp(2.6rem, 6vw, 3.8rem); font-variant-numeric: tabular-nums; font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+  .facts { border-top: 1px solid var(--pf-color-border); display: grid; gap: var(--pf-space-4); grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: var(--pf-space-5); }
+  .facts .stat > strong { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .facts .stat > :first-child { color: var(--pf-color-ink); }
+
+  .block { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .block-head { align-items: center; margin-bottom: var(--pf-space-6); text-align: center; }
+  .block-head p { max-width: 32rem; }
+  .feature { align-content: start; display: grid; gap: var(--pf-space-3); }
+  .feature .glyph { height: 3rem; width: 3rem; }
+  .feature .glyph svg { height: 1.5rem; width: 1.5rem; }
+
+  .how { counter-reset: how; list-style: none; margin: 0; padding: 0; }
+  .how > li { border-top: 1px solid var(--pf-color-border); counter-increment: how; display: grid; gap: var(--pf-space-2); padding-top: var(--pf-space-4); }
+  .how > li::before { color: var(--pf-color-accent); content: "0" counter(how); font-size: var(--pf-text-xl); font-variant-numeric: tabular-nums; font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+
+  .quote { border: 0; color: var(--pf-color-ink); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; margin-inline: auto; max-width: 44rem; padding: 0; text-align: center; text-wrap: balance; }
+  .quote footer { color: var(--pf-color-ink-muted); font-size: var(--pf-text-md); font-weight: 500; letter-spacing: 0; margin-top: var(--pf-space-4); }
+
+  .plan { align-content: start; display: grid; gap: var(--pf-space-4); }
+  .price { font-size: clamp(2.4rem, 5vw, 3.2rem); font-variant-numeric: tabular-nums; font-weight: 780; letter-spacing: -0.04em; line-height: 1; }
+  .price small { color: var(--pf-color-ink); font-size: var(--pf-text-md); font-weight: 500; letter-spacing: 0; }
+  .plan ul { display: grid; gap: var(--pf-space-2); list-style: none; margin: 0; padding: 0; }
+  .plan li { padding-inline-start: 1.5rem; position: relative; }
+  .plan li::before { border-bottom: 2px solid var(--pf-color-accent); border-right: 2px solid var(--pf-color-accent); content: ""; height: 0.7rem; left: 0.25rem; position: absolute; top: 0.3rem; transform: rotate(45deg); width: 0.38rem; }
+  .plan .button { margin-top: auto; }
+  .plan.best { border-color: var(--pf-color-primary); }
+  .plan-top { align-items: center; display: flex; gap: var(--pf-space-3); justify-content: space-between; min-height: 1.9rem; }
+
+  .faq { margin-inline: auto; max-width: 44rem; }
+  .faq summary { font-size: var(--pf-text-md); }
+  .faq details p { max-width: 38rem; }
+
+  .closing { align-items: center; padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem); text-align: center; }
+  .closing h2 { max-width: 18ch; }
+  .site-footer { padding-block: var(--pf-space-6) var(--pf-space-7); }
+  .site-footer a { color: var(--pf-color-ink); }
+
+  @media (max-width: 48rem) {
+    .player { grid-template-columns: minmax(0, 1fr); }
+    .wide { display: none; }
+    .timer .segmented > label { padding-inline: 0.6rem; }
+    .hero .cluster, .closing .cluster { width: 100%; }
+    .hero .button, .closing .button { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="container site-header">
+  <div class="cluster" data-justify="between">
+    <a class="brand" href="#top" aria-label="Lumen home">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.8 12.8.7.7 0 0 0-.9-.9Z"/></svg>
+      Lumen
+    </a>
+    <nav class="cluster site-nav" aria-label="Main">
+      <a href="#sounds">Sounds</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <section class="hero stack" data-space="lg">
+    <span class="badge">120 soundscapes for sleep and focus</span>
+    <h1>Quiet the day. <br class="wide">Sleep the night.</h1>
+    <p class="lede">Lumen fills the room with rain, wind and low hum, so your head can let go of the workday you never really left.</p>
+    <div class="cluster" data-justify="center">
+      <a class="button big" href="#download">Download free</a>
+      <a class="button big quiet" href="#sounds">See what is inside</a>
+    </div>
+    <p class="fine">Free with 12 sounds. No account, no sign-up.</p>
+  </section>
+
+  <section id="sounds" class="card player" aria-labelledby="player-title">
+    <div class="stack">
+      <div class="cluster" data-justify="between">
+        <h2 id="player-title">Tonight's mix</h2>
+        <span class="badge">Saved on this phone</span>
+      </div>
+      <ul class="layers">
+        <li class="media">
+          <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.5 1.6A3.3 3.3 0 0 1 17.5 15M8.5 18.5l-.8 2M12.5 18.5l-.8 2M16.5 18.5l-.8 2"/></svg></span>
+          <span><strong>Rain on a tin roof</strong><span>Steady, close, a little warm</span></span>
+          <span class="level" role="img" aria-label="Volume 5 of 6"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+        </li>
+        <li class="media">
+          <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h15a3 3 0 1 1-3 3M3 16h7a2.3 2.3 0 1 1-2.3 2.3"/></svg></span>
+          <span><strong>Night train, far off</strong><span>A slow rhythm under everything</span></span>
+          <span class="level" role="img" aria-label="Volume 3 of 6"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+        </li>
+        <li class="media">
+          <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span>
+          <span><strong>Brown noise</strong><span>Covers the neighbour's television</span></span>
+          <span class="level" role="img" aria-label="Volume 2 of 6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+        </li>
+      </ul>
+    </div>
+    <div class="timer">
+      <div class="stack" data-space="sm">
+        <p class="eyebrow" id="timer-label">Sleep timer</p>
+        <p class="countdown">44:12</p>
+        <p>Fades out gently over the last five minutes.</p>
+      </div>
+      <div class="segmented" role="radiogroup" aria-labelledby="timer-label">
+        <label><input type="radio" name="timer" value="15">15 min</label>
+        <label><input type="radio" name="timer" value="30">30 min</label>
+        <label><input type="radio" name="timer" value="45" checked>45 min</label>
+        <label><input type="radio" name="timer" value="90">90 min</label>
+      </div>
+      <div class="facts">
+        <p class="stat"><span>Sounds</span><strong>120</strong></p>
+        <p class="stat"><span>Free</span><strong>12</strong></p>
+        <p class="stat"><span>Accounts</span><strong>0</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="features-title">
+    <div class="stack block-head">
+      <p class="eyebrow">Made for home workers who sleep badly</p>
+      <h2 id="features-title">Less to manage. More rest.</h2>
+    </div>
+    <div class="grid" data-columns="3">
+      <article class="card feature">
+        <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span>
+        <h3>It stops when you do</h3>
+        <p>Set a timer and drift off. Lumen fades out on its own, so nothing plays to an empty room at 3 am.</p>
+      </article>
+      <article class="card feature">
+        <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span>
+        <h3>Works with the wifi off</h3>
+        <p>Every sound lives on your phone. Put it in airplane mode, leave it across the room and still sleep.</p>
+      </article>
+      <article class="card feature">
+        <span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+        <h3>Open it and press play</h3>
+        <p>No account, no email, no password to remember. The first sound is playing in about four seconds.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how-title">
+    <div class="stack block-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Three taps to a quieter room</h2>
+    </div>
+    <ol class="grid how" data-columns="3">
+      <li><h3>Pick a sound</h3><p>Start with rain, a fan or a far-off train. Layer up to three.</p></li>
+      <li><h3>Set the timer</h3><p>Fifteen minutes for a nap, ninety for a deep work block.</p></li>
+      <li><h3>Put the phone down</h3><p>Lumen keeps playing with the screen off and fades when time is up.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" aria-label="What people say">
+    <blockquote class="quote">
+      <p>&ldquo;My desk is six steps from my bed. Lumen is the only thing that tells my brain the office has closed.&rdquo;</p>
+      <footer>Priya N., freelance editor, asleep by eleven again</footer>
+    </blockquote>
+  </section>
+
+  <section id="pricing" class="block" aria-labelledby="pricing-title">
+    <div class="stack block-head">
+      <p class="eyebrow">Pricing</p>
+      <h2 id="pricing-title">Start free. Stay free if you like.</h2>
+      <p>Twelve sounds cost nothing, for good. Unlock all 120 when you want more.</p>
+    </div>
+    <div class="grid" data-columns="3">
+      <article class="card plan">
+        <div class="plan-top"><h3>Free</h3></div>
+        <p class="price">$0</p>
+        <ul>
+          <li>12 soundscapes, yours to keep</li>
+          <li>Sleep and focus timers</li>
+          <li>Offline play</li>
+        </ul>
+        <a class="button quiet" href="#download">Download free</a>
+      </article>
+      <article class="card plan">
+        <div class="plan-top"><h3>Monthly</h3></div>
+        <p class="price">$4 <small>a month</small></p>
+        <ul>
+          <li>All 120 soundscapes</li>
+          <li>Layer three sounds at once</li>
+          <li>Cancel in two taps</li>
+        </ul>
+        <a class="button quiet" href="#download">Get everything</a>
+      </article>
+      <article class="card plan best">
+        <div class="plan-top"><h3>Yearly</h3><span class="badge">Save $18</span></div>
+        <p class="price">$30 <small>a year</small></p>
+        <ul>
+          <li>All 120 soundscapes</li>
+          <li>Layer three sounds at once</li>
+          <li>Works out at $2.50 a month</li>
+        </ul>
+        <a class="button" href="#download">Get the year</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="questions" class="block" aria-labelledby="faq-title">
+    <div class="stack block-head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-title">Before you download</h2>
+    </div>
+    <div class="faq">
+      <details class="accordion" open>
+        <summary>Do I really not need an account?</summary>
+        <p>Really. Lumen never asks for a name or an email. A paid plan is handled by your phone's app store, so there is nothing to log in to.</p>
+      </details>
+      <details class="accordion">
+        <summary>Which 12 sounds are free?</summary>
+        <p>The ones people fall asleep to most: four kinds of rain, brown and pink noise, a fan, ocean, wind, a fireplace, a night forest and a far-off train.</p>
+      </details>
+      <details class="accordion">
+        <summary>Will it use my data or drain my battery?</summary>
+        <p>Sounds are stored on your phone, so playing them uses no data. A full night with the screen off takes about four percent of a charge.</p>
+      </details>
+      <details class="accordion">
+        <summary>Can I use it for work, not only sleep?</summary>
+        <p>Yes. Forty of the soundscapes are built for focus, with nothing sudden in them. Pair one with a 45 or 90 minute timer and work until it fades.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="download" class="card closing stack" data-space="lg" aria-labelledby="closing-title">
+    <h2 id="closing-title">Tonight could be the easy one</h2>
+    <p class="lede">Download Lumen, choose a sound and put the phone face down. That is the whole setup.</p>
+    <div class="cluster" data-justify="center">
+      <a class="button big" href="#download">Download for iPhone</a>
+      <a class="button big quiet" href="#download">Download for Android</a>
+    </div>
+    <p class="fine">Free with 12 sounds. $4 a month or $30 a year for all 120.</p>
+  </section>
+</main>
+
+<footer class="container site-footer">
+  <div class="cluster" data-justify="between">
+    <p>Lumen. Made by four light sleepers.</p>
+    <nav class="cluster" aria-label="Footer">
+      <a href="#pricing">Pricing</a>
+      <a href="#questions">Questions</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

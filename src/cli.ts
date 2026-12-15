@@ -95,9 +95,9 @@ aiOpts(program.command('new <name>').description('start a project from a style a
   .option('-g, --generate', 'design it right away (generate, measure, fix)').option('-r, --rounds <n>', 'fix rounds with --generate', '2'))
   .action(act(async (name, o) => {
     const p = await call('project_create', { name, style: o.style, kind: o.kind, brief: text(o.brief), stylePrompt: text(o.stylePrompt) });
-    if (!o.generate) { showProject(p); if (!json()) console.log(`  next: hqdesign auto ${name}`); return; }
+    if (!o.generate) { showProject(p); if (!json()) console.log(`  next: hqdesign auto ${name}     (a model designs it)\n    or: hqdesign prompt -s ${p.style} -k ${p.kind} -b "..." , write the page, then hqdesign write ${name} page.html`); return; }
     const r = await call('auto', { name, rounds: Number(o.rounds), provider: o.provider, model: o.model }, { onProgress: progress });
-    json() ? out(r) : (showProject(r.project), showLint(r.lint));
+    json() ? out(r) : (showProject(r.project), showLint(r.lint), (r.notes || []).forEach((n: string) => console.error(`  note: ${n}`)));
   }));
 
 program.command('show <name>').description('show a project').action(act(async (name) => {
@@ -121,7 +121,7 @@ aiOpts(program.command('revise <name> [instructions...]').description('change th
 aiOpts(program.command('auto <name>').description('generate, then measure and fix until it scores the target').option('-r, --rounds <n>', 'fix rounds', '2').option('-t, --target <score>', 'score to stop at', '92').option('-i, --instructions <text>'))
   .action(act(async (name, o) => {
     const r = await call('auto', { name, rounds: Number(o.rounds), target: Number(o.target), instructions: o.instructions, provider: o.provider, model: o.model }, { onProgress: progress });
-    json() ? out(r) : (showProject(r.project), showLint(r.lint));
+    json() ? out(r) : (showProject(r.project), showLint(r.lint), (r.notes || []).forEach((n: string) => console.error(`  note: ${n}`)));
   }));
 program.command('write <name> <file>').description('save an HTML file you wrote as the next version ("-" reads stdin)').option('-n, --note <text>')
   .action(act(async (name, file, o) => showProject(await call('write', { name, html: fs.readFileSync(file === '-' ? 0 : file, 'utf8'), note: o.note }))));

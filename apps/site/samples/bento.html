@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-look="bento">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln home battery: 18 hours of your own solar power</title>
+<meta name="description" content="Kiln is a 13.5 kWh home battery that powers an average home for 18 hours. Works with any solar inverter, installs in half a day, from $6,900 installed.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .site-header { padding-block: var(--pf-space-4); }
+  .brand { align-items: center; color: var(--pf-color-ink); display: inline-flex; font-size: var(--pf-text-lg); font-weight: 720; gap: var(--pf-space-2); letter-spacing: -0.03em; text-decoration: none; }
+  .brand svg { height: 1.5rem; width: 1.5rem; }
+  .site-nav { gap: var(--pf-space-2) var(--pf-space-5); }
+  .site-nav a { padding-block: 0.45rem; color: var(--pf-color-ink); font-size: var(--pf-text-sm); font-weight: 560; text-decoration: none; }
+  .site-nav a:hover { color: var(--pf-color-primary); }
+
+  .intro { align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); text-align: center; }
+  .intro .eyebrow { color: var(--pf-color-accent); }
+  .intro .lede { color: var(--pf-color-ink-muted); font-size: var(--pf-text-lg); max-width: 36rem; }
+  .button.big { padding: 0.8rem 1.5rem; }
+  .button.plain { background: transparent; color: var(--pf-color-ink); text-decoration: underline; text-underline-offset: 0.25em; }
+  .button.plain:hover { background: transparent; color: var(--pf-color-ink-muted); }
+
+  .bento { gap: var(--pf-space-4); grid-auto-flow: dense; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bento > .card { display: flex; flex-direction: column; gap: var(--pf-space-3); min-height: 13rem; }
+  .w2 { grid-column: span 2; }
+  .h2 { grid-row: span 2; }
+  .bento h2, .bento h3 { font-size: var(--pf-text-lg); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+  .cap { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); line-height: 1.45; }
+  .num { font-size: clamp(3rem, 4.8vw, 4rem); font-variant-numeric: tabular-nums; font-weight: 720; letter-spacing: -0.05em; line-height: 0.95; margin-top: auto; }
+  .num span { color: var(--pf-color-accent); font-size: 0.42em; font-weight: 650; letter-spacing: -0.02em; margin-inline-start: 0.2em; }
+
+  .lead-tile { justify-content: space-between; overflow: hidden; position: relative; }
+  .lead-tile .eyebrow { color: inherit; opacity: 0.75; }
+  .bento > .lead-tile h2 { font-size: clamp(2.1rem, 3.6vw, 3rem); font-weight: 720; letter-spacing: -0.045em; line-height: 1.04; padding-block-end: 0.08em; }
+  .lead-copy { display: grid; gap: var(--pf-space-4); max-width: 62%; position: relative; z-index: 1; }
+  .lead-tile .note { font-size: var(--pf-text-md); opacity: 0.86; }
+  .unit { bottom: 6.5rem; position: absolute; right: clamp(1.5rem, 4vw, 3rem); top: 2.25rem; height: calc(100% - 8.75rem); width: auto; }
+  .night { display: grid; gap: var(--pf-space-2); position: relative; z-index: 1; }
+  .night-bar { background: color-mix(in srgb, currentColor 16%, transparent); border-radius: var(--pf-radius-pill); height: 0.6rem; overflow: hidden; }
+  .night-bar i { background: currentColor; border-radius: var(--pf-radius-pill); display: block; height: 100%; width: 75%; }
+  .night-scale { display: flex; font-size: var(--pf-text-sm); font-variant-numeric: tabular-nums; justify-content: space-between; opacity: 0.86; }
+
+  .checks { display: grid; gap: 0; list-style: none; margin: auto 0 0; padding: 0; }
+  .checks li { align-items: baseline; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); display: flex; gap: var(--pf-space-3); justify-content: space-between; padding-block: 0.6rem; }
+  .checks li:last-child { padding-bottom: 0; }
+  .checks span { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); text-align: end; }
+
+  .day { counter-reset: day; display: grid; gap: var(--pf-space-4); grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: auto 0 0; padding: 0; }
+  .day li { border-top: 3px solid var(--pf-color-ink); display: grid; gap: 0.15rem; padding-top: var(--pf-space-3); }
+  .day time { color: var(--pf-color-accent); font-size: var(--pf-text-xl); font-variant-numeric: tabular-nums; font-weight: 720; letter-spacing: -0.04em; line-height: 1; }
+  .day strong { font-weight: 620; margin-top: var(--pf-space-2); }
+
+  .loads { font-size: var(--pf-text-sm); margin-top: auto; }
+  .loads th, .loads td { border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); padding: 0.55rem 0; }
+  .loads th { font-weight: 500; }
+  .loads td { font-variant-numeric: tabular-nums; text-align: end; }
+  .loads tfoot th, .loads tfoot td { border-bottom: 0; font-size: var(--pf-text-md); font-weight: 700; padding-bottom: 0; }
+  .loads tfoot td { color: var(--pf-color-accent); }
+
+  .say { border: 0; color: var(--pf-color-ink); display: flex; flex: 1; flex-direction: column; font-size: var(--pf-text-lg); font-weight: 600; gap: var(--pf-space-3); letter-spacing: -0.02em; line-height: 1.3; padding: 0; }
+  .say footer { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); font-weight: 500; letter-spacing: 0; margin-top: auto; }
+
+  .offer { justify-content: space-between; }
+  .offer .num { margin-top: 0; margin-bottom: var(--pf-space-3); }
+  .offer .cap { max-width: 17rem; }
+  .offer-row { align-items: end; display: flex; flex-wrap: wrap; gap: var(--pf-space-4); justify-content: space-between; margin-top: auto; }
+
+  .block { padding-block: clamp(3rem, 7vw, 5rem) 0; }
+  .block-head { align-items: center; margin-bottom: var(--pf-space-6); text-align: center; }
+  .faq { margin-inline: auto; max-width: 46rem; padding-block: var(--pf-space-3); }
+  .faq details { border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); padding-block: var(--pf-space-4); }
+  .faq details:last-child { border-bottom: 0; }
+  .faq details p { color: var(--pf-color-ink-muted); max-width: 38rem; }
+  .closing { align-items: center; padding-block: clamp(3.5rem, 8vw, 6rem); text-align: center; }
+  .closing h2 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.045em; max-width: 16ch; }
+  .closing p { color: var(--pf-color-ink-muted); max-width: 32rem; }
+  .site-footer { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); padding-block: var(--pf-space-5) var(--pf-space-7); }
+  .site-footer a { color: var(--pf-color-ink-muted); display: inline-block; padding-block: 0.4rem; }
+
+  @media (max-width: 64rem) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 40rem) {
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .w2 { grid-column: auto; }
+    .h2 { grid-row: auto; }
+    .bento > .card { min-height: 0; }
+    .bento > .lead-tile { gap: var(--pf-space-5); }
+    .lead-copy { max-width: none; }
+    .unit { align-self: center; height: 11rem; position: static; }
+    .num { margin-top: var(--pf-space-3); }
+    .intro .cluster { width: 100%; }
+    .intro .button { flex: 1 1 100%; }
+    .site-nav a.opt { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="container site-header">
+  <div class="cluster" data-justify="between">
+    <a class="brand" href="#top" aria-label="Kiln home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="4" fill="currentColor"/><rect x="11" y="6" width="2" height="12" rx="1" fill="var(--pf-color-canvas)"/></svg>
+      Kiln
+    </a>
+    <nav class="cluster site-nav" aria-label="Main">
+      <a href="#specs">Specs</a>
+      <a href="#install">Install</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <section class="intro stack" data-space="lg">
+    <p class="eyebrow">The home battery for solar roofs</p>
+    <h1>Keep the sun you made.</h1>
+    <p class="lede">Kiln stores the power your panels make at noon and runs your home on it through the night.</p>
+    <div class="cluster" data-justify="center">
+      <a class="button big" href="#book">Book a home assessment</a>
+      <a class="button big plain" href="#specs">See the numbers</a>
+    </div>
+  </section>
+
+  <section id="specs" class="grid bento" aria-label="Kiln at a glance">
+    <article class="card squircle w2 h2 lead-tile">
+      <div class="lead-copy">
+        <p class="eyebrow">One full charge</p>
+        <h2>Powers an average home for 18 hours.</h2>
+        <p class="note">From sunset to the next day's lunch, without the grid.</p>
+      </div>
+      <svg class="unit" viewBox="0 0 150 300" role="img" aria-label="The Kiln battery: a slim wall unit with a single light bar">
+        <rect x="6" y="6" width="138" height="288" rx="26" fill="currentColor" opacity="0.1"/>
+        <rect x="6.75" y="6.75" width="136.500" height="286.500" rx="25.500" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5"/>
+        <rect x="71" y="46" width="8" height="150" rx="4" fill="currentColor" opacity="0.2"/>
+        <rect x="71" y="84" width="8" height="112" rx="4" fill="var(--pf-color-accent)"/>
+        <rect x="50" y="236" width="50" height="5" rx="2.5" fill="currentColor" opacity="0.35"/>
+      </svg>
+      <div class="night">
+        <div class="night-bar" role="img" aria-label="18 of 24 hours covered by one charge"><i></i></div>
+        <div class="night-scale"><span>7 pm, sun sets</span><span>1 pm next day</span></div>
+      </div>
+    </article>
+
+    <article class="card squircle">
+      <h3>Usable capacity</h3>
+      <p class="num">13.5<span>kWh</span></p>
+      <p class="cap">All of it usable. No hidden reserve.</p>
+    </article>
+
+    <article class="card squircle">
+      <h3>Continuous output</h3>
+      <p class="num">5<span>kW</span></p>
+      <p class="cap">Oven, heat pump and lights at once.</p>
+    </article>
+
+    <article class="card squircle w2">
+      <h3>Works with any solar inverter</h3>
+      <ul class="checks">
+        <li><strong>String inverters</strong><span>AC coupled, no rewiring</span></li>
+        <li><strong>Microinverters</strong><span>Every panel brand</span></li>
+        <li><strong>Hybrid inverters</strong><span>Sits alongside, not instead</span></li>
+      </ul>
+    </article>
+
+    <article class="card squircle">
+      <h3>Warranty</h3>
+      <p class="num">10<span>years</span></p>
+      <p class="cap">Parts, labour and capacity.</p>
+    </article>
+
+    <article id="install" class="card squircle w2">
+      <h3>Installed in half a day</h3>
+      <ol class="day">
+        <li><time>8:00</time><strong>Crew arrives</strong><span class="cap">Two installers, one van</span></li>
+        <li><time>10:30</time><strong>Wired in</strong><span class="cap">Power off for 40 minutes</span></li>
+        <li><time>12:00</time><strong>Running</strong><span class="cap">Charging from your roof</span></li>
+      </ol>
+    </article>
+
+    <article class="card squircle">
+      <blockquote class="say">
+        <p>&ldquo;The street went dark on Tuesday. We found out from the neighbours.&rdquo;</p>
+        <footer>Dana R., 6.4 kW roof, Tucson</footer>
+      </blockquote>
+    </article>
+
+    <article class="card squircle w2">
+      <h3>A normal evening, covered</h3>
+      <table class="loads">
+        <tbody>
+          <tr><th scope="row">Induction hob</th><td>2.0 kW</td></tr>
+          <tr><th scope="row">Heat pump</th><td>1.8 kW</td></tr>
+          <tr><th scope="row">Fridge, lights and wifi</th><td>0.5 kW</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">All running together</th><td>4.3 of 5 kW</td></tr>
+        </tfoot>
+      </table>
+    </article>
+
+    <article id="book" class="card squircle w2 offer">
+      <h3>Battery, install and permits</h3>
+      <div class="offer-row">
+        <div>
+          <p class="num">$6,900<span>installed</span></p>
+          <p class="cap">Starting price. Your quote is fixed after the assessment.</p>
+        </div>
+        <a class="button big" href="#book">Book a home assessment</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="questions" class="block" aria-labelledby="faq-title">
+    <div class="stack block-head">
+      <h2 id="faq-title">Good questions</h2>
+    </div>
+    <div class="card squircle faq">
+      <details class="accordion" open>
+        <summary>What happens at the home assessment?</summary>
+        <p>An installer visits for about 45 minutes, checks your panel, inverter and a wall for the unit, and leaves you a fixed quote. The visit is free and you owe nothing after it.</p>
+      </details>
+      <details class="accordion">
+        <summary>Will it work with the solar I already have?</summary>
+        <p>Yes. Kiln connects on the AC side, so it works with any solar inverter of any age. Nothing on your roof changes.</p>
+      </details>
+      <details class="accordion">
+        <summary>Does it keep the house on in a power cut?</summary>
+        <p>Yes. Kiln switches over in under a second and keeps recharging from your panels each day until the grid returns.</p>
+      </details>
+      <details class="accordion">
+        <summary>What does the 10-year warranty cover?</summary>
+        <p>Parts and labour for ten years, and at least 70 percent of the original 13.5 kWh at the end of it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="closing stack" data-space="lg" aria-labelledby="closing-title">
+    <h2 id="closing-title">Find out what your roof can store.</h2>
+    <p>A free 45 minute visit. A fixed quote the same day. No deposit to book.</p>
+    <a class="button big" href="#book">Book a home assessment</a>
+  </section>
+</main>
+
+<footer class="container site-footer">
+  <div class="cluster" data-justify="between">
+    <p>Kiln Energy. 13.5 kWh, 5 kW, 10 years.</p>
+    <nav class="cluster" aria-label="Footer">
+      <a href="#specs">Specs</a>
+      <a href="#install">Install</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

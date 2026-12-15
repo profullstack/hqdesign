@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-look="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Table, Issue 14: The last night markets of Taipei</title>
+<meta name="description" content="The Long Table is an independent magazine about food and the cities that cook it. Issue 14 visits the last night markets of Taipei, a 3am bakery in Marseille, the suya stands of Lagos and the moles of Oaxaca.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .label { color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); font-variant-numeric: lining-nums; letter-spacing: 0.14em; text-transform: uppercase; }
+  .label a { color: inherit; padding-block: var(--pf-space-2); text-decoration: none; }
+  .label a:hover { color: var(--pf-color-accent); }
+
+  .masthead { border-block-end: 1px solid var(--pf-color-border); display: grid; gap: var(--pf-space-3); padding-block: var(--pf-space-5) var(--pf-space-4); text-align: center; }
+  .masthead-name { color: var(--pf-color-ink); font-size: var(--pf-text-xl); letter-spacing: 0.02em; line-height: 1; text-decoration: none; }
+  .masthead-nav { border-block-start: 1px solid var(--pf-color-border); gap: var(--pf-space-1) var(--pf-space-5); padding-block-start: var(--pf-space-3); }
+
+  .lead { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+  .lead hgroup { display: grid; gap: var(--pf-space-4); justify-items: start; }
+  .lead h1 { font-size: clamp(2.7rem, 7.6vw, 6rem); inline-size: 100%; }
+  .lead-meta { align-items: start; display: grid; gap: var(--pf-space-4) var(--pf-space-7); padding-block: var(--pf-space-5); }
+  .standfirst { color: var(--pf-color-ink-muted); font-size: var(--pf-text-lg); font-style: italic; line-height: 1.45; max-inline-size: 40rem; }
+  .byline { display: grid; gap: var(--pf-space-1); }
+  @media (min-width: 52rem) {
+    .lead-meta { grid-template-columns: minmax(0, 1fr) auto; }
+    .byline { text-align: end; }
+  }
+
+  .plate { border-block: 1px solid var(--pf-color-border); margin: 0; padding-block: var(--pf-space-4); }
+  .plate svg { block-size: auto; color: var(--pf-color-ink); inline-size: 100%; }
+  .plate .lantern { fill: var(--pf-color-accent); stroke: none; }
+  .plate .paper { fill: var(--pf-color-canvas); }
+  .plate figcaption { font-style: italic; }
+
+  .opening { align-items: start; display: grid; gap: var(--pf-space-6) var(--pf-space-8); padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .opening .prose { display: grid; gap: var(--pf-space-4); font-size: 1.1rem; }
+  .opening .prose > p:first-child::first-letter { color: var(--pf-color-accent); float: left; font-size: 4.2em; line-height: 0.8; padding: 0.06em 0.1em 0 0; }
+  .more { color: var(--pf-color-ink); font-style: italic; justify-self: start; padding-block: var(--pf-space-1); text-decoration-color: var(--pf-color-accent); }
+  .contents { border-block-start: 4px double var(--pf-color-border); display: grid; gap: var(--pf-space-3); padding-block-start: var(--pf-space-4); }
+  .contents h2 { font-size: var(--pf-text-lg); }
+  .contents ol { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+  .contents li { align-items: baseline; border-block-end: 1px solid color-mix(in srgb, var(--pf-color-border) 25%, transparent); display: grid; gap: var(--pf-space-3); grid-template-columns: 1fr auto; padding-block: var(--pf-space-2); }
+  .contents li a { color: var(--pf-color-ink); padding-block: var(--pf-space-1); text-decoration: none; }
+  .contents li a:hover { color: var(--pf-color-accent); }
+  @media (min-width: 60rem) {
+    .opening { grid-template-columns: minmax(0, 1fr) 19rem; }
+  }
+
+  .pull { border: 0; border-block: 1px solid var(--pf-color-border); color: var(--pf-color-ink); padding: clamp(1.75rem, 5vw, 3rem) 0; }
+  .pull p { font-size: var(--pf-text-xl); font-style: italic; line-height: 1.2; max-inline-size: 24ch; text-wrap: balance; }
+  .pull footer { margin-block-start: var(--pf-space-4); }
+  @media (min-width: 52rem) {
+    .pull { padding-inline-start: 16.666%; }
+    .pull p { max-inline-size: 30ch; }
+  }
+
+  .dept { padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .dept-head { align-items: baseline; border-block-end: 1px solid var(--pf-color-border); margin-block-end: var(--pf-space-5); padding-block-end: var(--pf-space-3); }
+  .dept-head h2 { font-size: var(--pf-text-xl); }
+
+  .stories { gap: var(--pf-space-6) var(--pf-space-7); }
+  .story { align-content: start; display: grid; gap: var(--pf-space-3); justify-items: start; }
+  .story h3 { font-weight: 400; line-height: 1.15; }
+  .story h3 a { color: var(--pf-color-ink); text-decoration: none; }
+  .story h3 a:hover { text-decoration: underline; text-decoration-color: var(--pf-color-accent); }
+  .story p { color: var(--pf-color-ink-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+
+  .archive { display: grid; list-style: none; margin: 0; padding: 0; }
+  .archive li { align-items: baseline; border-block-end: 1px solid color-mix(in srgb, var(--pf-color-border) 25%, transparent); display: grid; gap: var(--pf-space-1) var(--pf-space-6); padding-block: var(--pf-space-4); }
+  .archive li:first-child { padding-block-start: 0; }
+  .archive h3 { font-weight: 400; }
+  .archive h3 a { color: var(--pf-color-ink); text-decoration: none; }
+  .archive h3 a:hover { text-decoration: underline; text-decoration-color: var(--pf-color-accent); }
+  .archive p { color: var(--pf-color-ink-muted); max-inline-size: 62ch; }
+  @media (min-width: 52rem) {
+    .archive li { grid-template-columns: 11rem minmax(0, 1fr); }
+    .archive li > div { display: grid; gap: var(--pf-space-1); }
+  }
+
+  .letter { align-items: end; border-block-start: 4px double var(--pf-color-border); display: grid; gap: var(--pf-space-5) var(--pf-space-8); padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .letter h2 { font-size: var(--pf-text-xl); margin-block-end: var(--pf-space-3); }
+  .letter p { color: var(--pf-color-ink-muted); max-inline-size: 34rem; }
+  .letter label { font-size: var(--pf-text-xs); font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; }
+  .letter-row { display: grid; gap: var(--pf-space-3); }
+  .letter button { font-size: var(--pf-text-xs); letter-spacing: 0.14em; padding-inline: var(--pf-space-5); text-transform: uppercase; }
+  .letter small { display: block; font-style: italic; margin-block-start: var(--pf-space-2); }
+  @media (min-width: 30rem) {
+    .letter-row { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+  @media (min-width: 60rem) {
+    .letter { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+
+  .colophon { border-block-start: 1px solid var(--pf-color-border); padding-block: var(--pf-space-4) var(--pf-space-6); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="masthead">
+    <p class="label">Issue 14 · Food and the cities that cook it</p>
+    <a class="masthead-name" href="#top">The Long Table</a>
+    <nav class="cluster masthead-nav label" data-justify="center" aria-label="Sections">
+      <a href="#lead">Lead story</a>
+      <a href="#issue">This issue</a>
+      <a href="#archive">Archive</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <article class="lead" id="lead">
+      <hgroup>
+        <p class="badge">Lead story · Taipei</p>
+        <h1>The last night markets of Taipei</h1>
+      </hgroup>
+      <div class="lead-meta">
+        <p class="standfirst">The city once ate its dinner standing up, under bare bulbs, a few steps from a scooter. The stalls are thinning out. The people who still run them explain what goes when they go.</p>
+        <p class="byline label"><span>By Lin Mei-hua</span><time datetime="2026-12-04">4 December 2026</time><span>18 minute read</span></p>
+      </div>
+
+      <figure class="plate">
+        <svg viewBox="0 0 1200 360" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="plate-title">
+          <title id="plate-title">Line drawing of three night market stalls under a string of red lanterns</title>
+          <defs>
+            <g id="stall">
+              <path d="M-14 176 L22 132 H258 L294 176 Z" class="paper"/>
+              <path d="M57 132 L36 176 M104 132 L98 176 M176 132 L182 176 M223 132 L244 176 M140 132 V176"/>
+              <path d="M-14 176 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0 q22 16 44 0"/>
+              <path d="M8 188 V320 M272 188 V320"/>
+              <rect x="-6" y="262" width="292" height="58" class="paper"/>
+              <path d="M-6 280 H286"/>
+            </g>
+            <g id="bowl">
+              <path d="M0 0 H44 Q44 20 22 20 Q0 20 0 0 Z" class="paper"/>
+              <path d="M12 -8 q-6 -9 0 -18 t0 -18 M24 -8 q-6 -9 0 -18 t0 -18 M36 -8 q-6 -9 0 -18"/>
+            </g>
+          </defs>
+
+          <path d="M0 50 Q300 130 600 60 Q900 140 1200 50"/>
+          <g class="lantern">
+            <ellipse cx="100" cy="97" rx="13" ry="17"/><ellipse cx="200" cy="111" rx="13" ry="17"/><ellipse cx="300" cy="117" rx="13" ry="17"/><ellipse cx="400" cy="114" rx="13" ry="17"/><ellipse cx="500" cy="103" rx="13" ry="17"/>
+            <ellipse cx="700" cy="106" rx="13" ry="17"/><ellipse cx="800" cy="119" rx="13" ry="17"/><ellipse cx="900" cy="122" rx="13" ry="17"/><ellipse cx="1000" cy="115" rx="13" ry="17"/><ellipse cx="1100" cy="99" rx="13" ry="17"/>
+          </g>
+          <path d="M100 72 v8 M200 87 v7 M300 93 v7 M400 90 v7 M500 79 v7 M700 82 v7 M800 95 v7 M900 98 v7 M1000 91 v7 M1100 75 v7"/>
+
+          <use href="#stall" x="70" y="0"/>
+          <use href="#stall" x="460" y="0"/>
+          <use href="#stall" x="850" y="0"/>
+
+          <use href="#bowl" x="110" y="238"/>
+          <use href="#bowl" x="180" y="238"/>
+          <path d="M262 258 V214 M282 258 V206 M302 258 V214 M254 222 h16 M274 214 h16 M294 222 h16 M254 234 h16 M274 228 h16 M294 234 h16"/>
+
+          <rect x="500" y="226" width="110" height="34" class="paper"/>
+          <path d="M500 226 q55 -34 110 0 M528 216 q-5 -7 0 -14 M555 211 q-5 -7 0 -14 M582 216 q-5 -7 0 -14"/>
+          <use href="#bowl" x="650" y="238"/>
+
+          <circle cx="905" cy="240" r="18" class="paper"/><circle cx="950" cy="240" r="18" class="paper"/><circle cx="995" cy="240" r="18" class="paper"/>
+          <path d="M895 240 h20 M940 240 h20 M985 240 h20"/>
+          <use href="#bowl" x="1050" y="238"/>
+
+          <path d="M0 320 H1200 M30 340 H180 M260 340 H520 M610 340 H700 M790 340 H1170"/>
+        </svg>
+        <figcaption>Three stalls on a lane off Yanping North Road, drawn from the photograph that opens the story.</figcaption>
+      </figure>
+
+      <div class="opening">
+        <div class="prose">
+          <p>At ten past six the first gas ring goes on, and Mrs Chen has already been here for two hours. She has sold oyster omelettes from the same four square metres since 1981. Her daughter is an accountant in Hsinchu. Nobody is waiting to take the stall.</p>
+          <p>Taipei still has night markets, of course. The famous ones are busier than ever, tidied and signposted and full of visitors. The ones that are vanishing are the small neighbourhood rows, six or eight carts under a railway bridge, where a district ate dinner on its way home.</p>
+          <p>Over five nights I ate at eleven of them. This is what is left, who is cooking, and what a city gives up when it decides supper should happen indoors.</p>
+          <a class="more" href="#lead">Continue reading the lead story</a>
+        </div>
+
+        <aside class="contents" aria-labelledby="contents-title">
+          <h2 id="contents-title">In Issue 14</h2>
+          <ol>
+            <li><a href="#lead">The last night markets of Taipei</a><span class="label">p. 8</span></li>
+            <li><a href="#marseille">The bakery that opens at 3am</a><span class="label">p. 26</span></li>
+            <li><a href="#lagos">Why Lagos runs on suya</a><span class="label">p. 38</span></li>
+            <li><a href="#oaxaca">A guide to Oaxacan moles</a><span class="label">p. 52</span></li>
+          </ol>
+        </aside>
+      </div>
+    </article>
+
+    <blockquote class="pull">
+      <p>"A stall is not a small restaurant. It is a street deciding to feed itself."</p>
+      <footer class="label">Chen Li-fen, omelette seller, Dadaocheng</footer>
+    </blockquote>
+
+    <section class="dept" id="issue" aria-labelledby="issue-title">
+      <div class="cluster dept-head" data-justify="between">
+        <h2 id="issue-title">Also in this issue</h2>
+        <span class="label">Three more cities</span>
+      </div>
+      <div class="grid stories" data-columns="3" data-rules>
+        <article class="story" id="marseille">
+          <span class="badge">Marseille</span>
+          <h3><a href="#marseille">The bakery that opens at 3am</a></h3>
+          <p>In the Noailles quarter, one oven feeds the fishermen, the night nurses and the last of the dancers, in that order.</p>
+          <time class="label" datetime="2026-12-01">1 December 2026</time>
+        </article>
+        <article class="story" id="lagos">
+          <span class="badge">Lagos</span>
+          <h3><a href="#lagos">Why Lagos runs on suya</a></h3>
+          <p>Spiced beef on a skewer, wrapped in yesterday's newspaper. It is the one meal that crosses every line the city draws.</p>
+          <time class="label" datetime="2026-11-27">27 November 2026</time>
+        </article>
+        <article class="story" id="oaxaca">
+          <span class="badge">Oaxaca</span>
+          <h3><a href="#oaxaca">A guide to Oaxacan moles</a></h3>
+          <p>Seven sauces, thirty ingredients each, and a different grandmother for every one. Where to start, and what to order second.</p>
+          <time class="label" datetime="2026-11-24">24 November 2026</time>
+        </article>
+      </div>
+    </section>
+
+    <section class="dept" id="archive" aria-labelledby="archive-title">
+      <div class="cluster dept-head" data-justify="between">
+        <h2 id="archive-title">From earlier issues</h2>
+        <span class="label">Still worth your evening</span>
+      </div>
+      <ul class="archive">
+        <li>
+          <time class="label" datetime="2026-10-16">Issue 13 · 16 October</time>
+          <div><h3><a href="#archive">The tea houses that outlived the Lisbon tram</a></h3><p>Three rooms in Alfama where the menu has not changed since the tracks were laid, and nobody has asked it to.</p></div>
+        </li>
+        <li>
+          <time class="label" datetime="2026-10-09">Issue 13 · 9 October</time>
+          <div><h3><a href="#archive">Glasgow, a city fried in good faith</a></h3><p>A defence of the chip shop as civic institution, written by someone who grew up above one.</p></div>
+        </li>
+        <li>
+          <time class="label" datetime="2026-08-21">Issue 12 · 21 August</time>
+          <div><h3><a href="#archive">What Hanoi eats before the sun is up</a></h3><p>Pho is breakfast, not dinner. A morning spent on plastic stools with the people who have always known that.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="letter" id="newsletter" aria-labelledby="letter-title">
+      <div>
+        <h2 id="letter-title">One city, one dish, every Sunday</h2>
+        <p>The Long Table letter is a single short piece from a kitchen somewhere, sent on Sunday morning. It is free, and it is how most readers find each new issue.</p>
+      </div>
+      <form action="#newsletter" method="post">
+        <label for="email">Email address</label>
+        <div class="letter-row">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="reader@example.com" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <small>One letter a week. Unsubscribe with one click.</small>
+      </form>
+    </section>
+  </main>
+
+  <footer class="colophon cluster label" data-justify="between">
+    <span>The Long Table · Independent since issue 1</span>
+    <a href="mailto:letters@thelongtable.example">letters@thelongtable.example</a>
+  </footer>
+
+</div>
+</body>
+</html>
