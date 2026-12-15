@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-look="bbs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Exchange BBS: a text-mode board, open all night</title>
+<meta name="description" content="The Night Exchange is a text-mode bulletin board for people who miss dial-up boards. Message bases, a file area, door games and 340 members. Connect with ssh bbs@nightexchange.example.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .container { max-width: 64rem; }
+  body { line-height: 1.5; }
+  .topline { border-bottom: 2px solid var(--pf-color-border); padding-block: var(--pf-space-3); text-transform: uppercase; }
+  .topline strong { color: var(--pf-color-accent); }
+  .key { color: var(--pf-color-ink); display: inline-block; padding-block: 0.3rem; text-decoration: none; white-space: nowrap; }
+  .key b { color: var(--pf-color-primary); font-weight: 700; }
+  .key:hover, .key:focus-visible { background: var(--pf-color-accent); color: var(--pf-color-on-primary); }
+  .key:hover b, .key:focus-visible b { color: var(--pf-color-on-primary); }
+
+  .banner { padding-block: clamp(1.75rem, 5vw, 3.5rem) var(--pf-space-6); }
+  h1 { font-size: clamp(2.3rem, 7.4vw, 5rem); letter-spacing: 0; line-height: 1; text-transform: uppercase; }
+  h1::before { margin-bottom: 0.5em; }
+  h1::after { line-height: 1.5; margin-top: 0.6em; text-transform: none; }
+  h2 { font-size: var(--pf-text-md); letter-spacing: 0.04em; text-transform: uppercase; }
+  h3 { color: var(--pf-color-ink); font-size: var(--pf-text-md); letter-spacing: 0; text-transform: uppercase; }
+  .hero { align-items: start; display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--pf-space-6); }
+  .hero-copy { display: grid; gap: var(--pf-space-5); }
+  .lede { color: var(--pf-color-ink); font-size: var(--pf-text-lg); line-height: 1.45; }
+  .button { border-radius: 0; text-transform: uppercase; }
+  .button.alt { background: var(--pf-color-canvas); border: 2px solid var(--pf-color-accent); color: var(--pf-color-accent); }
+  .button.alt:hover { background: var(--pf-color-accent); color: var(--pf-color-on-primary); }
+  pre { background: var(--pf-color-canvas); border: 2px solid var(--pf-color-accent); color: var(--pf-color-ink); font-size: var(--pf-text-sm); line-height: 1.5; margin: 0; padding: var(--pf-space-4); }
+  pre code { font-size: inherit; }
+  .hi { color: var(--pf-color-accent); }
+  .pk { color: var(--pf-color-primary); }
+  .shade { color: var(--pf-color-border); font-size: var(--pf-text-md); letter-spacing: 0; line-height: 1; overflow: hidden; white-space: nowrap; }
+
+  .counts { border-block: 2px solid var(--pf-color-border); display: grid; gap: var(--pf-space-4); grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding-block: var(--pf-space-4); }
+  .counts div { display: grid; gap: 0.1rem; }
+  .counts dt { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); text-transform: uppercase; }
+  .counts dd { color: var(--pf-color-ink); font-size: var(--pf-text-xl); font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1.1; }
+
+  .board { display: grid; gap: var(--pf-space-6); padding-block: var(--pf-space-7); }
+  .row { display: grid; gap: var(--pf-space-6); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .row.menu-row { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
+  .panel { align-content: start; display: grid; gap: var(--pf-space-4); grid-template-columns: minmax(0, 1fr); margin: 6px; }
+  .menu { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+  .menu .key { display: flex; gap: 1ch; justify-content: space-between; padding: 0.35rem 0.5ch; }
+  .menu .key span:last-child { color: var(--pf-color-ink-muted); }
+  .menu .key:hover span:last-child, .menu .key:focus-visible span:last-child { color: var(--pf-color-on-primary); }
+  table { font-size: var(--pf-text-sm); font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px dashed var(--pf-color-border); padding: 0.4rem 0.6rem 0.4rem 0; white-space: nowrap; }
+  thead th { background: transparent; color: var(--pf-color-ink-muted); font-weight: 400; text-transform: uppercase; }
+  tbody th { color: var(--pf-color-accent); font-weight: 400; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td.wrap { white-space: normal; }
+  .num { text-align: end; }
+  .note { color: var(--pf-color-ink); font-size: var(--pf-text-sm); }
+  .how { counter-reset: how; display: grid; gap: var(--pf-space-3); list-style: none; margin: 0; padding: 0; }
+  .how li { counter-increment: how; display: grid; gap: 0 1.5ch; grid-template-columns: auto minmax(0, 1fr); }
+  .how li::before { color: var(--pf-color-primary); content: "[" counter(how) "]"; font-weight: 700; grid-row: span 2; }
+  .how strong { color: var(--pf-color-ink); text-transform: uppercase; }
+  .how code, .faq code, .note code { overflow-wrap: anywhere; }
+  .faq details { border-bottom: 1px dashed var(--pf-color-border); }
+  .faq details:last-child { border-bottom: 0; padding-bottom: 0; }
+  .faq summary { color: var(--pf-color-ink); text-transform: uppercase; }
+  .closing { justify-items: center; text-align: center; }
+  .closing pre { max-width: 100%; text-align: start; }
+  .closing .cluster { justify-content: center; }
+  .statusline { background: var(--pf-color-accent); color: var(--pf-color-on-primary); font-size: var(--pf-text-sm); font-weight: 700; padding-block: var(--pf-space-2); text-transform: uppercase; }
+  .statusline .cluster { gap: var(--pf-space-1) 3ch; }
+
+  @media (max-width: 52rem) {
+    .hero, .row, .row.menu-row { grid-template-columns: minmax(0, 1fr); }
+    .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opt { display: none; }
+    tbody th, td:last-child { white-space: normal; }
+    h1::after { font-size: 0.36em; }
+    #files tbody th { white-space: nowrap; }
+    .hero-copy .button { flex: 1 1 100%; }
+    pre { font-size: var(--pf-text-xs); }
+  }
+</style>
+</head>
+<body>
+<header class="topline">
+  <div class="container cluster" data-justify="between">
+    <p><strong>Night Exchange</strong> node 1</p>
+    <nav class="cluster" aria-label="Main">
+      <a class="key" href="#messages"><b>[M]</b>essages</a>
+      <a class="key" href="#files"><b>[F]</b>iles</a>
+      <a class="key" href="#doors"><b>[D]</b>oors</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+  <section class="banner">
+    <h1>The Night Exchange</h1>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="lede">A text-mode bulletin board for people who miss dial-up boards. No feed, no avatars. 80 columns and whoever else is awake.</p>
+        <div class="cluster">
+          <a class="button" href="ssh://bbs@nightexchange.example">[C]onnect now</a>
+          <a class="button alt" href="#register">[R]egister a handle</a>
+        </div>
+        <p class="note">Sysop: <span class="pk">marrow</span>. Online since 1 Feb 2021. Free, no ads.</p>
+      </div>
+      <pre aria-label="What you see when you connect"><code><span class="hi">$</span> ssh bbs@nightexchange.example
+CONNECT 14400/ARQ/V42BIS
+
+<span class="pk">░▒▓█ THE NIGHT EXCHANGE █▓▒░</span>
+node 2 of 4 · 17 callers online
+
+Enter your handle, or type <span class="hi">NEW</span>
+to register: <span class="hi">█</span></code></pre>
+    </div>
+  </section>
+
+  <dl class="counts" aria-label="Board statistics">
+    <div><dt>Members</dt><dd>340</dd></div>
+    <div><dt>Message bases</dt><dd>3</dd></div>
+    <div><dt>Files</dt><dd>1,912</dd></div>
+    <div><dt>Door games</dt><dd>6</dd></div>
+  </dl>
+
+  <div class="board">
+    <div class="row menu-row">
+      <section class="card panel" aria-labelledby="menu-title">
+        <h2 id="menu-title">Main menu</h2>
+        <ul class="menu">
+          <li><a class="key" href="#messages"><span><b>[M]</b>essage bases</span><span>3</span></a></li>
+          <li><a class="key" href="#files"><span><b>[F]</b>ile area</span><span>1,912</span></a></li>
+          <li><a class="key" href="#doors"><span><b>[D]</b>oor games</span><span>6</span></a></li>
+          <li><a class="key" href="#callers"><span><b>[W]</b>ho called</span><span>17</span></a></li>
+          <li><a class="key" href="#register"><span><b>[R]</b>egister</span><span>new</span></a></li>
+          <li><a class="key" href="#help"><span><b>[?]</b> Help</span><span>faq</span></a></li>
+        </ul>
+      </section>
+
+      <section id="messages" class="card panel" aria-labelledby="messages-title">
+        <h2 id="messages-title">Message bases</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Base</th><th scope="col" class="num">Posts</th><th scope="col" class="opt">Latest thread</th><th scope="col">By</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">RETRO.COMPUTING</th><td class="num">4,118</td><td class="opt">Recapping an Amiga 500</td><td>hexpeek</td></tr>
+            <tr><th scope="row">SYNTH.MUSIC</th><td class="num">2,907</td><td class="opt">DX7 patches on cassette</td><td>lfo_ghost</td></tr>
+            <tr><th scope="row">ZINES</th><td class="num">1,263</td><td class="opt">Issue 14 is at the printer</td><td>staplegun</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Threaded, plain text, 79 columns. Read offline with a QWK packet if you like.</p>
+      </section>
+    </div>
+
+    <div class="row">
+      <section id="files" class="card panel" aria-labelledby="files-title">
+        <h2 id="files-title">File area</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">File</th><th scope="col" class="num">Size</th><th scope="col">What</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">NX-ZINE14.TXT</th><td class="num">48k</td><td class="wrap">The board zine, issue 14</td></tr>
+            <tr><th scope="row">DX7-BANK3.SYX</th><td class="num">4k</td><td class="wrap">32 member patches</td></tr>
+            <tr><th scope="row">A500-RECAP.LHA</th><td class="num">212k</td><td class="wrap">Photos and a parts list</td></tr>
+            <tr><th scope="row">MODS-1994.ZIP</th><td class="num">1.4M</td><td class="wrap">Tracker tunes, 4 channel</td></tr>
+          </tbody>
+        </table>
+        <p class="note">ZMODEM and plain SFTP. No ratios.</p>
+      </section>
+
+      <section id="doors" class="card panel" aria-labelledby="doors-title">
+        <h2 id="doors-title">Door games</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Door</th><th scope="col">Top player</th><th scope="col" class="num">Turns</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Trade Lanes 2400</th><td>quartz</td><td class="num">40/day</td></tr>
+            <tr><th scope="row">Dragon of the Marsh</th><td>ninepin</td><td class="num">25/day</td></tr>
+            <tr><th scope="row">Solar Barons</th><td>hexpeek</td><td class="num">30/day</td></tr>
+            <tr><th scope="row">Chess by mail</th><td>marrow</td><td class="num">1/day</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Six doors. Turns reset at midnight, board time.</p>
+      </section>
+    </div>
+
+    <section id="callers" class="card panel" aria-labelledby="callers-title">
+      <h2 id="callers-title">Last callers</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Handle</th><th scope="col" class="opt">From</th><th scope="col">Time</th><th scope="col" class="opt">Node</th><th scope="col">Did</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">lfo_ghost</th><td class="opt">Leeds</td><td>23:41</td><td class="opt">2</td><td>Posted in SYNTH.MUSIC</td></tr>
+          <tr><th scope="row">quartz</th><td class="opt">Tucson</td><td>23:18</td><td class="opt">1</td><td>Played Trade Lanes</td></tr>
+          <tr><th scope="row">staplegun</th><td class="opt">Malm&ouml;</td><td>22:57</td><td class="opt">3</td><td>Uploaded 1 file</td></tr>
+          <tr><th scope="row">newcomer_77</th><td class="opt">Osaka</td><td>22:30</td><td class="opt">1</td><td>Registered</td></tr>
+          <tr><th scope="row">hexpeek</th><td class="opt">Gdansk</td><td>21:52</td><td class="opt">4</td><td>Read 31 messages</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="row">
+      <section id="register" class="card panel" aria-labelledby="register-title">
+        <h2 id="register-title">How to get on</h2>
+        <ol class="how">
+          <li><strong>Connect</strong><span>Run <code>ssh bbs@nightexchange.example</code> in any terminal.</span></li>
+          <li><strong>Type NEW</strong><span>Pick a handle of 3 to 12 characters. No email needed.</span></li>
+          <li><strong>Say hello</strong><span>Post in RETRO.COMPUTING. marrow validates you within a day.</span></li>
+        </ol>
+        <p class="note"><span class="pk">Cost: 0.00.</span> No ads, no tracking, no upload ratios.</p>
+      </section>
+
+      <section id="help" class="card panel faq" aria-labelledby="help-title">
+        <h2 id="help-title">Help</h2>
+        <div>
+          <details class="accordion" open>
+            <summary>Do I need a modem?</summary>
+            <p>No. The board answers on SSH. It only looks like 14400 baud.</p>
+          </details>
+          <details class="accordion">
+            <summary>Which terminal works best?</summary>
+            <p>Anything with 80 columns and ANSI colour. A CP437 font makes the block art line up.</p>
+          </details>
+          <details class="accordion">
+            <summary>Can I use my real name?</summary>
+            <p>Handles only. That is half the fun.</p>
+          </details>
+          <details class="accordion">
+            <summary>Who runs this?</summary>
+            <p>One sysop, marrow, on a small machine under a desk. Page the sysop with <code>[P]</code> from any menu.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section class="card panel closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">The line is free</h2>
+      <p class="lede">17 callers are on right now. Connect and register a handle.</p>
+      <pre><code><span class="hi">$</span> ssh bbs@nightexchange.example</code></pre>
+      <div class="cluster">
+        <a class="button" href="ssh://bbs@nightexchange.example">[C]onnect now</a>
+        <a class="button alt" href="#top">[T]op of board</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="statusline">
+  <div class="container cluster" data-justify="between">
+    <span>The Night Exchange BBS</span>
+    <span>Node 1 of 4</span>
+    <span>Sysop: marrow</span>
+    <span>ANSI 80x25</span>
+    <span>[?] Help</span>
+  </div>
+</footer>
+</body>
+</html>

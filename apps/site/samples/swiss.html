@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-look="swiss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raster: type design studio, Basel. Four typeface families and custom type</title>
+<meta name="description" content="Raster is a three-person type design studio in Basel. Four typeface families: Raster Grotesk, Raster Mono, Halde Serif and Kanton Display. Custom type commissions. Licences from 45 francs per style. Request a free trial font.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  /* Four sizes, two weights. */
+  body { font-size: var(--pf-text-md); }
+  h3, summary, label, th, button, .button { font-size: var(--pf-text-md); font-weight: 700; }
+  .container { padding-inline-start: max(clamp(1rem, 4vw, 2rem), 28px); }
+
+  .row { column-gap: var(--pf-space-5); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--pf-space-5); }
+  .row > * { grid-column: 1 / -1; }
+  .small { font-size: var(--pf-text-sm); }
+  .tab { font-variant-numeric: tabular-nums; }
+
+  .topbar { align-items: baseline; border-block-end: 1px solid var(--pf-color-border); padding-block: var(--pf-space-4); }
+  .wordmark { color: var(--pf-color-ink); font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+  .topbar .where { display: none; }
+  .topnav { gap: var(--pf-space-1) var(--pf-space-5); }
+  .topnav a { color: var(--pf-color-ink); font-size: var(--pf-text-sm); padding-block: var(--pf-space-2); text-decoration: none; }
+  .topnav a:hover { color: var(--pf-color-primary); }
+
+  .hero { padding-block: clamp(2.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem); }
+  .hero h1 { text-wrap: wrap; }
+  .hero-side { display: grid; gap: var(--pf-space-5); justify-items: start; }
+  .hero-side p { max-inline-size: 26rem; }
+  .actions { gap: var(--pf-space-3); }
+
+  .facts { border-block-start: 1px solid var(--pf-color-border); margin: 0 0 clamp(3rem, 7vw, 5rem); row-gap: 0; }
+  .facts > div { border-block-end: 1px solid var(--pf-color-border); display: grid; gap: var(--pf-space-1); grid-column: span 6; padding-block: var(--pf-space-3); }
+  .facts dt { font-size: var(--pf-text-sm); }
+  .facts dd { font-size: var(--pf-text-xl); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+
+  .part { border-block-start: 4px solid var(--pf-color-border); padding-block: var(--pf-space-4) clamp(3rem, 7vw, 5rem); }
+  .part-no { font-size: var(--pf-text-sm); font-variant-numeric: tabular-nums; font-weight: 700; }
+  .part-body { display: grid; gap: var(--pf-space-5); }
+  .part-body > h2 { letter-spacing: -0.03em; line-height: 1; text-transform: lowercase; }
+  .part-body > p { max-inline-size: 36rem; }
+
+  table { font-variant-numeric: tabular-nums; }
+  th, td { padding-inline: 0 var(--pf-space-4); vertical-align: baseline; }
+  thead th { background: none; border-block-end: 1px solid var(--pf-color-border); font-size: var(--pf-text-sm); font-weight: 400; }
+  tbody th { font-size: var(--pf-text-md); }
+  th:last-child, td:last-child { padding-inline-end: 0; text-align: end; }
+  .num-col { text-align: end; }
+  .specimen { display: block; font-size: var(--pf-text-xl); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin-block-start: var(--pf-space-1); }
+  .specimen.grotesk { font-weight: 700; letter-spacing: -0.04em; }
+  .specimen.mono { font-family: var(--pf-font-mono); letter-spacing: -0.04em; }
+  .specimen.serif { font-family: Georgia, "Times New Roman", serif; }
+  .specimen.display { font-weight: 700; letter-spacing: -0.06em; text-transform: uppercase; }
+  .wide-only { display: none; }
+
+  .spec { margin: 0; }
+  .spec > div { border-block-start: 1px solid var(--pf-color-border); display: grid; gap: var(--pf-space-1) var(--pf-space-5); grid-template-columns: repeat(10, minmax(0, 1fr)); padding-block: var(--pf-space-3); }
+  .spec > div:last-child { border-block-end: 1px solid var(--pf-color-border); }
+  .spec dt { font-weight: 700; grid-column: 1 / -1; }
+  .spec dd { grid-column: 1 / -1; }
+
+  .process { counter-reset: step; list-style: none; margin: 0; padding: 0; }
+  .process li { border-block-start: 1px solid var(--pf-color-border); counter-increment: step; display: grid; gap: var(--pf-space-2); align-content: start; padding-block-start: var(--pf-space-3); }
+  .process li::before { content: counter(step, decimal-leading-zero); font-size: var(--pf-text-xl); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+
+  .faq details { border-block-end: 0; border-block-start: 1px solid var(--pf-color-border); }
+  .faq details:last-child { border-block-end: 1px solid var(--pf-color-border); }
+  .faq details p { max-inline-size: 36rem; padding-block-end: var(--pf-space-2); }
+
+  .trial { display: grid; gap: var(--pf-space-4); max-inline-size: 36rem; }
+  .trial-fields { display: grid; gap: var(--pf-space-4); }
+  .trial button { justify-self: start; min-block-size: 3.2rem; padding-inline: var(--pf-space-6); }
+
+  .foot { border-block-start: 1px solid var(--pf-color-border); font-size: var(--pf-text-sm); padding-block: var(--pf-space-4) var(--pf-space-6); }
+  .foot a { color: var(--pf-color-ink); padding-block: var(--pf-space-1); }
+
+  @media (min-width: 40rem) {
+    .trial-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .spec dt { grid-column: span 3; }
+    .spec dd { grid-column: span 7; }
+    .facts > div { grid-column: span 3; }
+  }
+  @media (min-width: 56rem) {
+    .topbar .where { display: inline; }
+    .hero h1 { grid-column: 1 / span 11; }
+    .hero-side { grid-column: 8 / -1; }
+    .part-no { grid-column: span 2; }
+    .part-body { grid-column: span 10; }
+    .wide-only { display: table-cell; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="topbar cluster" data-justify="between">
+    <a class="wordmark" href="#top">Raster</a>
+    <span class="small where">Type design studio, Basel</span>
+    <nav class="cluster topnav" aria-label="Main">
+      <a href="#typefaces">Typefaces</a>
+      <a href="#custom">Custom type</a>
+      <a href="#licences">Licences</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="row hero" aria-labelledby="headline">
+      <h1 id="headline">four families. drawn in basel.</h1>
+      <div class="hero-side">
+        <p>Raster is a type design studio of three people. We publish four typeface families and draw custom type for brands. Every family can be tested before you pay for it.</p>
+        <div class="cluster actions">
+          <a class="button" href="#typefaces">Browse the typefaces</a>
+          <a class="button" data-variant="secondary" href="#trial">Request a trial font</a>
+        </div>
+      </div>
+    </section>
+
+    <dl class="row facts" aria-label="Studio facts">
+      <div><dt>Designers</dt><dd>3</dd></div>
+      <div><dt>Families</dt><dd>4</dd></div>
+      <div><dt>Styles</dt><dd>46</dd></div>
+      <div><dt>Per style, from CHF</dt><dd>45</dd></div>
+    </dl>
+
+    <section class="row part" id="typefaces" aria-labelledby="typefaces-title">
+      <span class="part-no">01</span>
+      <div class="part-body">
+        <h2 id="typefaces-title">Typefaces</h2>
+        <p>Four families, each drawn for a job. All of them cover Latin Extended and ship as static and variable fonts.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Family</th><th scope="col" class="wide-only">Use</th><th scope="col" class="num-col">Styles</th><th scope="col" class="num-col wide-only">Released</th><th scope="col">From CHF</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Raster Grotesk<span class="specimen grotesk">Hamburgefonts</span></th>
+              <td class="wide-only">Identity, interface, signage</td><td class="num-col">18</td><td class="num-col wide-only">2019</td><td>45</td>
+            </tr>
+            <tr>
+              <th scope="row">Raster Mono<span class="specimen mono">Hamburgefonts</span></th>
+              <td class="wide-only">Code, tables, captions</td><td class="num-col">10</td><td class="num-col wide-only">2021</td><td>45</td>
+            </tr>
+            <tr>
+              <th scope="row">Halde Serif<span class="specimen serif">Hamburgefonts</span></th>
+              <td class="wide-only">Books, long reading, editorial</td><td class="num-col">12</td><td class="num-col wide-only">2023</td><td>45</td>
+            </tr>
+            <tr>
+              <th scope="row">Kanton Display<span class="specimen display">Hamburgefonts</span></th>
+              <td class="wide-only">Posters, headlines, packaging</td><td class="num-col">6</td><td class="num-col wide-only">2025</td><td>45</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small">Specimens are set in system fonts as placeholders. Request a trial font to see the real drawings.</p>
+      </div>
+    </section>
+
+    <section class="row part" id="custom" aria-labelledby="custom-title">
+      <span class="part-no">02</span>
+      <div class="part-body">
+        <h2 id="custom-title">Custom type</h2>
+        <p>A brand that owns its letters needs no other device. We draw wordmarks, single cuts and complete families to order.</p>
+        <dl class="spec">
+          <div><dt>Scope</dt><dd>Wordmark refinement. Adapted retail family. New family from first sketch.</dd></div>
+          <div><dt>Team</dt><dd>All three designers work on every commission. No account managers.</dd></div>
+          <div><dt>Duration</dt><dd>8 weeks for a single cut. 20 weeks for a family of six styles.</dd></div>
+          <div><dt>Delivery</dt><dd>Static and variable fonts, source files, a usage guide of 12 pages.</dd></div>
+          <div><dt>Rights</dt><dd>Exclusive for the term you choose, or bought outright.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="row part" id="licences" aria-labelledby="licences-title">
+      <span class="part-no">03</span>
+      <div class="part-body">
+        <h2 id="licences-title">Licences</h2>
+        <p>One price list. Prices are per style, in Swiss francs, paid once. A family costs less than its styles added up.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Licence</th><th scope="col" class="wide-only">Covers</th><th scope="col" class="num-col">Limit</th><th scope="col">From CHF</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Desktop</th><td class="wide-only">Print, logos, static images</td><td class="num-col">3 users</td><td>45</td></tr>
+            <tr><th scope="row">Web</th><td class="wide-only">Self-hosted webfonts, one domain</td><td class="num-col">50,000 views a month</td><td>60</td></tr>
+            <tr><th scope="row">App</th><td class="wide-only">Embedded in one application</td><td class="num-col">1 title</td><td>90</td></tr>
+            <tr><th scope="row">Trial</th><td class="wide-only">Full character set, for pitches and tests</td><td class="num-col">30 days</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="row part" aria-labelledby="process-title">
+      <span class="part-no">04</span>
+      <div class="part-body">
+        <h2 id="process-title">Process</h2>
+        <ol class="process grid" data-columns="3">
+          <li><h3>Browse</h3><p>Compare the four families above. Note the one that fits the brief.</p></li>
+          <li><h3>Test</h3><p>Request the trial font. It arrives by email within one working day.</p></li>
+          <li><h3>Licence</h3><p>Choose styles and licence type. Fonts and invoice follow the same day.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="row part" aria-labelledby="faq-title">
+      <span class="part-no">05</span>
+      <div class="part-body faq">
+        <h2 id="faq-title">Questions</h2>
+        <div>
+          <details class="accordion" open>
+            <summary>What may I do with a trial font?</summary>
+            <p>Layouts, pitches and internal tests for 30 days. Published work requires a licence.</p>
+          </details>
+          <details class="accordion">
+            <summary>Is the trial font complete?</summary>
+            <p>Yes. Full character set and all OpenType features. No missing glyphs, no watermark.</p>
+          </details>
+          <details class="accordion">
+            <summary>Can a licence grow with the client?</summary>
+            <p>Yes. Upgrades cost the difference between the two tiers. Nothing is paid twice.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="row part" id="trial" aria-labelledby="trial-title">
+      <span class="part-no">06</span>
+      <div class="part-body">
+        <h2 id="trial-title">Request a trial font</h2>
+        <p>Name the family and where to send it. One family per request. No payment details.</p>
+        <form class="trial" action="#trial" method="post">
+          <div class="trial-fields">
+            <div>
+              <label for="family">Family</label>
+              <select id="family" name="family">
+                <option>Raster Grotesk</option>
+                <option>Raster Mono</option>
+                <option>Halde Serif</option>
+                <option>Kanton Display</option>
+              </select>
+            </div>
+            <div>
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@agency.ch" required>
+            </div>
+          </div>
+          <button type="submit">Send me the trial font</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot cluster" data-justify="between">
+    <span>Raster. Type design studio. Basel, Switzerland.</span>
+    <a href="mailto:studio@raster.example">studio@raster.example</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-look="synthwave">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Harbor: synth festival, Rotterdam docks, 21 August 2027</title>
+<meta name="description" content="Neon Harbor is a one-night outdoor synth festival on the Rotterdam docks on 21 August 2027. Eight live acts, 2,500 tickets. Join the list for the 1 March presale.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: hidden; position: relative; }
+  .masthead { padding-block: var(--pf-space-4); position: relative; z-index: 2; }
+  .masthead p { font-size: var(--pf-text-sm); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .masthead a { color: var(--pf-color-ink); font-size: var(--pf-text-sm); font-weight: 700; letter-spacing: 0.14em; padding-block: 0.4rem; text-decoration: none; text-transform: uppercase; }
+  .masthead a:hover { color: var(--pf-color-accent); }
+  .sun { aspect-ratio: 2 / 1; background: linear-gradient(var(--pf-color-accent) 10%, var(--pf-color-primary) 95%); border-radius: 999rem 999rem 0 0; bottom: 28vh; bottom: 28svh; left: 50%; -webkit-mask-image: linear-gradient(black 0 46%, transparent 46% 50%, black 50% 62%, transparent 62% 68%, black 68% 78%, transparent 78% 86%, black 86% 92%, transparent 92%); mask-image: linear-gradient(black 0 46%, transparent 46% 50%, black 50% 62%, transparent 62% 68%, black 68% 78%, transparent 78% 86%, black 86% 92%, transparent 92%); opacity: 0.9; position: absolute; transform: translateX(-50%); width: min(78vw, 34rem); }
+  .headline { margin-top: auto; padding-bottom: 1.5vh; position: relative; text-align: center; z-index: 1; }
+  .headline h1 { filter: drop-shadow(0.035em 0.045em 0 var(--pf-color-canvas)) drop-shadow(0 0 14px var(--pf-color-primary)); font-size: clamp(4rem, 19vw, 9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; padding-inline: 0.08em; text-transform: uppercase; }
+  .under { align-items: center; display: flex; flex-direction: column; gap: var(--pf-space-4); min-height: 28vh; min-height: 28svh; padding-block: 3.5vh var(--pf-space-5); position: relative; text-align: center; z-index: 1; }
+  .tagline { background: var(--pf-color-canvas); border: 1px solid var(--pf-color-border); border-radius: var(--pf-radius-pill); font-size: var(--pf-text-md); font-weight: 600; margin-inline: var(--pf-space-4); max-width: 40rem; padding: 0.6rem 1.4rem; }
+  .button.big, .join button { background: var(--pf-color-accent); color: var(--pf-color-canvas); }
+  .button.big:hover, .join button:hover { background: var(--pf-color-ink); color: var(--pf-color-canvas); }
+  .button.big { font-size: var(--pf-text-md); letter-spacing: 0.04em; padding: 0.85rem 1.7rem; text-transform: uppercase; }
+
+  .panels { background: var(--pf-color-canvas); border-top: 1px solid var(--pf-color-border); padding-block: clamp(2.5rem, 6vw, 4.5rem); position: relative; z-index: 2; }
+  .panels .container { display: grid; gap: clamp(2rem, 5vw, 3.5rem); grid-template-columns: minmax(0, 1fr); }
+  .panels h2 { font-size: var(--pf-text-xl); }
+  .panels .eyebrow { color: var(--pf-color-accent); }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { border-top: 2px solid var(--pf-color-primary); display: grid; gap: var(--pf-space-2); padding-top: var(--pf-space-4); }
+  .facts strong { font-size: var(--pf-text-xl); font-weight: 760; letter-spacing: -0.03em; line-height: 1.1; }
+  .facts span { color: var(--pf-color-ink); }
+  .two { align-items: start; display: grid; gap: var(--pf-space-6); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .card { background: var(--pf-color-surface-raised); display: grid; gap: var(--pf-space-4); grid-template-columns: minmax(0, 1fr); padding: clamp(1.25rem, 3vw, 2rem); }
+  .join form { display: grid; gap: var(--pf-space-3); }
+  .join label { margin: 0; }
+  .join input { background: var(--pf-color-canvas); }
+  .join button { font-size: var(--pf-text-md); letter-spacing: 0.04em; text-transform: uppercase; }
+  .gets { display: grid; gap: var(--pf-space-3); list-style: none; margin: 0; padding: 0; }
+  .gets li { padding-inline-start: 1.6rem; position: relative; }
+  .gets li::before { background: var(--pf-color-accent); content: ""; height: 0.6rem; left: 0.1rem; position: absolute; top: 0.5rem; transform: rotate(45deg); width: 0.6rem; }
+  .proof { border-top: 1px solid var(--pf-color-border); font-weight: 600; padding-top: var(--pf-space-4); }
+  .proof b { color: var(--pf-color-accent); }
+  .night table { font-variant-numeric: tabular-nums; }
+  .night th, .night td { border-bottom-color: var(--pf-color-border); padding: 0.6rem 0.75rem 0.6rem 0; }
+  .night thead th { background: transparent; color: var(--pf-color-ink-muted); font-size: var(--pf-text-xs); letter-spacing: 0.12em; text-transform: uppercase; }
+  .night tbody th { color: var(--pf-color-accent); font-size: var(--pf-text-md); font-weight: 700; white-space: nowrap; width: 4.5rem; }
+  .night td span { color: var(--pf-color-ink-muted); display: block; font-size: var(--pf-text-sm); }
+  .night tbody tr:last-child > * { border-bottom: 0; padding-bottom: 0; }
+  .small { color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); }
+  .site-footer { background: var(--pf-color-canvas); border-top: 1px solid var(--pf-color-border); color: var(--pf-color-ink-muted); font-size: var(--pf-text-sm); padding-block: var(--pf-space-5); position: relative; z-index: 2; }
+
+  @media (max-width: 48rem) {
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .tagline { border-radius: var(--pf-radius-md); }
+    .masthead .opt { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <header class="masthead">
+      <div class="container cluster" data-justify="between">
+        <p>21 Aug 2027 <span class="opt">&middot; Rotterdam docks</span></p>
+        <a href="#list">Presale list</a>
+      </div>
+    </header>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="headline container">
+      <h1 id="title">Neon<br>Harbor</h1>
+    </div>
+    <div class="under">
+      <p class="tagline">One night of live synth on the Rotterdam docks. 21 August 2027.</p>
+      <a class="button big" href="#list">Join the presale list</a>
+    </div>
+  </section>
+
+  <div class="panels">
+    <div class="container">
+      <ul class="grid facts" data-columns="3">
+        <li><strong>Eight live acts</strong><span>Hardware on stage, no laptops hiding behind a desk. One stage, no clashes.</span></li>
+        <li><strong>Doors at 19:00</strong><span>Open air on the quay, cranes overhead, the river behind the stage. Done by 01:00.</span></li>
+        <li><strong>2,500 tickets</strong><span>That is all the dock holds. When they are gone there is no second night.</span></li>
+      </ul>
+
+      <div class="two">
+        <section id="list" class="card join" aria-labelledby="join-title">
+          <div class="stack" data-space="sm">
+            <p class="eyebrow">Presale opens 1 March</p>
+            <h2 id="join-title">Get on the list</h2>
+          </div>
+          <form action="#list" method="post">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button type="submit">Join the presale list</button>
+          </form>
+          <ul class="gets">
+            <li>A presale link on 1 March 2027, before tickets go public.</li>
+            <li>The eight acts, announced to the list first.</li>
+            <li>Travel and entry details the week before. Nothing else.</li>
+          </ul>
+          <p class="proof"><b>1,840 people</b> are on the list. There are 2,500 tickets.</p>
+        </section>
+
+        <section class="card night" aria-labelledby="night-title">
+          <div class="stack" data-space="sm">
+            <p class="eyebrow">Saturday 21 August</p>
+            <h2 id="night-title">The night</h2>
+          </div>
+          <table>
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col">On the quay</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">19:00</th><td>Doors<span>Food trucks and the record stall open</span></td></tr>
+              <tr><th scope="row">19:45</th><td>Acts one to three<span>Thirty minutes each, while the sun goes down</span></td></tr>
+              <tr><th scope="row">21:30</th><td>Acts four to six<span>Forty minutes each, lasers on at dusk</span></td></tr>
+              <tr><th scope="row">23:40</th><td>Acts seven and eight<span>The two headline sets</span></td></tr>
+              <tr><th scope="row">01:00</th><td>Last note<span>Night trams run from the gate until 02:00</span></td></tr>
+            </tbody>
+          </table>
+          <p class="small">Names stay secret until the list hears them.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container cluster" data-justify="between">
+    <p>Neon Harbor 2027. Rain or shine, 18 and over.</p>
+    <p>Merwe quay, Rotterdam</p>
+  </div>
+</footer>
+</body>
+</html>

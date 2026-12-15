@@ -1,0 +1,18 @@
+{
+	auto_https off
+	admin off
+}
+:80 {
+	root * /srv
+	encode zstd gzip
+	@md path *.md /llms.txt /styles.json
+	header @md Access-Control-Allow-Origin "*"
+	@shell path / /index.html /samples/*
+	header @shell Cache-Control "no-cache"
+	header /.well-known/* Access-Control-Allow-Origin "*"
+	try_files {path} {path}/index.html
+	file_server
+	handle_errors {
+		respond "404 not found" 404
+	}
+}

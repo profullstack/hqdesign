@@ -1,0 +1,128 @@
+{
+  "clarity": {
+    "score": 100,
+    "kind": "waitlist",
+    "brief": "Slowdrip: a cold brew coffee subscription. Two 1-litre bottles delivered every Friday in Lisbon for 14 euros a week. Readers are remote workers. They should join the waitlist with their email; launch is 12 January and the first 200 people get the first week free.",
+    "versions": 4,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "midnight": {
+    "score": 99,
+    "kind": "landing",
+    "brief": "hqdesign: a tool that designs web pages in code from a library of style prompts you can pick or rewrite. Readers are developers who run coding agents. They should install it from npm.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "split": {
+    "score": 100,
+    "kind": "landing",
+    "brief": "Ledgerly: invoicing for freelancers. Send an invoice in 40 seconds, get paid by card or bank transfer, automatic reminders. 9 dollars a month after a 14-day free trial, no card needed to start. Readers are freelance designers and developers. They should start the free trial.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "urgency": {
+    "score": 99,
+    "kind": "landing",
+    "brief": "Fieldnotes Conf 2027: a two-day conference for people who build developer tools. Austin, 14 and 15 May 2027, 400 seats. Early-bird tickets are 149 dollars (regular 249) until 31 January. 22 speakers, one track, lunch included. Readers should buy an early-bird ticket.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "editorial": {
+    "score": 100,
+    "kind": "blog",
+    "brief": "The Long Table: an independent magazine about food and the cities that cook it. Issue 14 lead story is about the last night markets of Taipei. Other pieces: a bakery that opens at 3am in Marseille, why Lagos runs on suya, a guide to Oaxacan moles. Readers should read the lead story and subscribe to the newsletter.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "swiss": {
+    "score": 99,
+    "kind": "landing",
+    "brief": "Raster: a three-person type design studio in Basel. Four typeface families (Raster Grotesk, Raster Mono, Halde Serif, Kanton Display), custom type commissions, licences from 45 francs per style. Readers are art directors and brand designers. They should browse the typefaces and request a trial font.",
+    "versions": 1,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "brutalist": {
+    "score": 100,
+    "kind": "waitlist",
+    "brief": "LOUD: a zine printing service. Upload a PDF, get 50 stapled risograph copies in two colours in 5 days, 60 dollars flat including shipping in the US. Readers are illustrators, bands and small presses. They should join the waitlist; presses start running 3 March.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "glass": {
+    "score": 99,
+    "kind": "landing",
+    "brief": "Lumen: a phone app with 120 soundscapes for sleep and focus. Timers, offline play, no account needed. Free with 12 sounds; 4 dollars a month or 30 a year for everything. Readers are people who work from home and sleep badly. They should download the app.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "bento": {
+    "score": 99,
+    "kind": "landing",
+    "brief": "Kiln: a home battery. 13.5 kWh usable, 5 kW continuous output, powers an average home for 18 hours, 10-year warranty, installs in half a day, works with any solar inverter. From 6,900 dollars installed. Readers are homeowners with solar panels. They should book a home assessment.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "terminal": {
+    "score": 100,
+    "kind": "docs",
+    "brief": "zap: a command line tool that deploys a static site to your own server over SSH. One command (zap deploy ./dist user@host), atomic releases with instant rollback (zap rollback), keeps the last 5 releases, no daemon on the server. Install with npm i -g zap-deploy. Readers are developers. They should install it and run their first deploy.",
+    "versions": 3,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "bbs": {
+    "score": 100,
+    "kind": "landing",
+    "brief": "The Night Exchange: a text-mode community bulletin board for people who miss dial-up boards. Message bases on retro computing, synth music and zines, a file area, door games, 340 members, sysop handle is 'marrow'. Connect with ssh bbs@nightexchange.example. Readers are retro computing fans. They should connect and register a handle.",
+    "versions": 3,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "synthwave": {
+    "score": 100,
+    "kind": "waitlist",
+    "brief": "Neon Harbor: a one-night outdoor synth festival on the Rotterdam docks, 21 August 2027. Eight live acts, doors at 19:00, 2,500 tickets. Presale opens 1 March for people on the list. Readers are electronic music fans. They should join the presale list with their email.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "whitecube": {
+    "score": 100,
+    "kind": "portfolio",
+    "brief": "Ines Varga: a ceramicist in Porto who makes large coil-built stoneware vessels with ash glazes. Show eight works with title, material and year (2023 to 2026). Represented by Galeria Fonte. Readers are collectors and curators. They should look at the work and email the studio about an acquisition.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "darkroom": {
+    "score": 99,
+    "kind": "portfolio",
+    "brief": "Tomas Reyes: a street photographer. The series is 'Last Tram', 36 frames shot on the final night trams of Lisbon, Porto and Prague between 2024 and 2026 on black and white film. Readers are photo editors and print buyers. They should view the series and enquire about prints (edition of 12, 30 by 40 cm).",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "storefront": {
+    "score": 100,
+    "kind": "shop",
+    "brief": "Pedal & Post: a small online shop for bike commuting gear. Products with prices: waxed canvas pannier 89 dollars, brass bell 24, merino cap 32, frame pump 38, reflective ankle straps 12 (was 16), handlebar bag 54, chain lube 9, rear light 29. Ships in 2 days, free over 75 dollars, 30-day returns. Readers are city bike commuters. They should add something to the cart.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "boutique": {
+    "score": 100,
+    "kind": "shop",
+    "brief": "Maison Orla: a leather goods house. Three pieces in the Autumn collection: the Orla tote 640 euros, the Card Case 120 euros, the Weekender 980 euros. Vegetable-tanned leather from Tuscany, hand-stitched in a workshop of six in Lyon since 1987. Readers are people buying a considered gift. They should view the collection.",
+    "versions": 4,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "docs": {
+    "score": 100,
+    "kind": "docs",
+    "brief": "Larder: an embedded key-value store for Node.js. One file on disk, zero dependencies, synchronous reads, batched writes, TTL per key. Install with npm i larder. API: open(path), get(key), set(key, value, {ttl}), delete(key), batch(fn), close(). Options table: path, flushMs (default 50), maxBytes (default 256 MB), ttlSweepMs. Troubleshooting: lock file left behind after a crash, EACCES on the data directory, reads returning stale values before flush. Readers are Node developers. They should install it and store their first key.",
+    "versions": 3,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  },
+  "operator": {
+    "score": 100,
+    "kind": "dashboard",
+    "brief": "Courier Ops: the status board for a fleet of 48 sidewalk delivery robots in one city. Show robots online, deliveries today, average delivery time, battery health, a table of robots with zone, battery, state (delivering, charging, idle, fault) and last ping, and a timeline of recent events (faults, zone changes, completed runs). Readers are the on-call operators.",
+    "versions": 2,
+    "designer": "coding agent via prompt, write, lint, shoot"
+  }
+}

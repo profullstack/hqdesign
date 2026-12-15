@@ -1,0 +1,38 @@
+{
+  "name": "@profullstack/hqdesign",
+  "version": "0.1.0",
+  "description": "Design web pages in code from a library of style prompts you can pick or rewrite. A model writes the page on the Profullstack stylesheets, headless Chrome measures it, the model fixes it. CLI, TUI, MCP server, HTTP API and web app.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/profullstack/hqdesign.git" },
+  "homepage": "https://hqdesign.pwa.pit.world",
+  "bin": { "hqdesign": "dist/cli.js" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "web", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["design", "web-design", "ai", "prompts", "css", "mcp", "tui", "cli", "landing-page", "c0mpute"],
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@profullstack/ai-providers": "^0.3.3",
+    "@profullstack/css": "^0.6.3",
+    "@profullstack/hqtui": "^0.17.0",
+    "@profullstack/modern-css": "0.2.0",
+    "commander": "^12.1.0",
+    "hono": "^4.6.14",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@profullstack/footer": "^0.7.13",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@10.34.6"
+}

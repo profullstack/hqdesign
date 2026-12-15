@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larder docs: an embedded key-value store for Node.js</title>
+<meta name="description" content="Larder is an embedded key-value store for Node.js. One file on disk, zero dependencies, synchronous reads, batched writes and a TTL per key. Install it and store your first key.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .docs-head { border-bottom: 1px solid var(--pf-color-border); }
+  .docs-head .cluster { padding-block: var(--pf-space-3); }
+  .docs-name { color: var(--pf-color-ink); font-size: var(--pf-text-lg); font-weight: 700; text-decoration: none; display: inline-block; padding-block: var(--pf-space-1); }
+  .docs-head nav a { color: var(--pf-color-ink); display: inline-block; padding-block: var(--pf-space-2); text-decoration: none; display: inline-block; padding-block: var(--pf-space-1); }
+  .docs-head nav a:hover, .toc a:hover { color: var(--pf-color-primary); }
+  .docs { align-items: start; gap: var(--pf-space-5); padding-block: var(--pf-space-5) var(--pf-space-8); }
+  .toc { border-bottom: 1px solid var(--pf-color-border); padding-bottom: var(--pf-space-4); }
+  .toc p { font-size: var(--pf-text-sm); margin: 0 0 var(--pf-space-2); }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--pf-space-4); list-style: none; margin: 0; padding: 0; }
+  .toc a { min-inline-size: 2rem; color: var(--pf-color-ink-muted); display: block; font-size: var(--pf-text-sm); padding-block: var(--pf-space-2); text-decoration: none; }
+  @media (min-width: 48rem) {
+    .docs { gap: var(--pf-space-8); grid-template-columns: 12rem minmax(0, 1fr); padding-top: var(--pf-space-7); }
+    .toc { border-bottom: 0; padding-bottom: 0; position: sticky; top: var(--pf-space-5); }
+    .toc ul { display: block; border-inline-start: 1px solid var(--pf-color-border); }
+    .toc a { padding: var(--pf-space-1) var(--pf-space-4); }
+  }
+  .prose > * { margin-block: 0 var(--pf-space-4); }
+  .prose h1 { font-size: var(--pf-text-xl); margin-bottom: var(--pf-space-3); }
+  .prose h2 { border-top: 1px solid var(--pf-color-border); font-size: var(--pf-text-lg); margin-top: var(--pf-space-7); padding-top: var(--pf-space-5); }
+  .prose .lead { font-size: var(--pf-text-lg); }
+  .prose pre { overflow-x: auto; }
+  .facts { display: flex; flex-wrap: wrap; font-size: var(--pf-text-sm); gap: var(--pf-space-1) var(--pf-space-5); list-style: none; padding: 0; }
+  .api { display: grid; gap: 0; }
+  .api dt { border-top: 1px solid var(--pf-color-border); padding-top: var(--pf-space-3); }
+  .api dd { color: var(--pf-color-ink-muted); margin: var(--pf-space-1) 0 var(--pf-space-3); }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap table { margin: 0; }
+  .table-wrap th { white-space: nowrap; }
+  @media (max-width: 36rem) { .table-wrap th, .table-wrap td { font-size: var(--pf-text-sm); padding: var(--pf-space-3) var(--pf-space-2); } }
+  .prose details pre { margin-block: var(--pf-space-3); }
+  .next { padding-inline-start: var(--pf-space-5); }
+  .next a { display: inline-block; padding-block: var(--pf-space-1); }
+  .docs-foot { border-top: 1px solid var(--pf-color-border); font-size: var(--pf-text-sm); padding-block: var(--pf-space-5); }
+  .docs-foot p { margin: 0; }
+</style>
+</head>
+<body>
+<header class="docs-head">
+  <div class="container">
+    <div class="cluster" data-justify="between">
+      <span class="cluster">
+        <a class="docs-name" href="#top">Larder</a>
+        <span class="badge">v2.3.0</span>
+      </span>
+      <nav class="cluster" aria-label="Site">
+        <a href="#api">API</a>
+        <a href="/changelog">Changelog</a>
+        <a href="/source">Source</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="split docs">
+    <nav class="toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ul>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#first-key">Store your first key</a></li>
+        <li><a href="#ttl">Expire a key</a></li>
+        <li><a href="#batch">Batch your writes</a></li>
+        <li><a href="#close">Close the store</a></li>
+        <li><a href="#api">API</a></li>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#next">Next steps</a></li>
+      </ul>
+    </nav>
+
+    <article class="prose" id="top">
+      <h1>Larder</h1>
+      <p class="lead">Larder is an embedded key-value store for Node.js that keeps your data in one file on disk.</p>
+      <ul class="facts muted">
+        <li>Zero dependencies</li>
+        <li>Synchronous reads</li>
+        <li>Batched writes</li>
+        <li>TTL per key</li>
+      </ul>
+
+      <h2 id="install">Install</h2>
+      <p>Run this in your project. Larder needs Node.js 20 or later.</p>
+      <pre><code>npm i larder</code></pre>
+
+      <h2 id="first-key">Store your first key</h2>
+      <p>Open a store by giving it a file path. Larder creates the file if it does not exist.</p>
+      <pre><code>import { open } from 'larder'
+
+const db = open('./data/app.larder')
+
+db.set('user:42', { name: 'Ada', plan: 'pro' })
+db.get('user:42')   // { name: 'Ada', plan: 'pro' }
+db.get('user:99')   // undefined</code></pre>
+      <p>Keys are strings. Values are anything <code>JSON.stringify</code> accepts. <code>get</code> reads from memory and returns at once, so you do not await it.</p>
+
+      <h2 id="ttl">Expire a key</h2>
+      <p>Pass <code>ttl</code> in milliseconds when you set a key. After that time <code>get</code> returns <code>undefined</code>.</p>
+      <pre><code>db.set('session:9f2c', { userId: 42 }, { ttl: 30 * 60 * 1000 })
+
+db.delete('session:9f2c')   // or remove it yourself, returns true</code></pre>
+
+      <h2 id="batch">Batch your writes</h2>
+      <p>Larder already groups writes and flushes them every <code>flushMs</code>. Use <code>batch</code> when several changes must reach the disk together or not at all.</p>
+      <pre><code>db.batch((tx) => {
+  tx.set('account:a', { balance: 40 })
+  tx.set('account:b', { balance: 160 })
+  tx.delete('transfer:pending:7')
+})</code></pre>
+      <p>If the function throws, none of its changes are applied.</p>
+
+      <h2 id="close">Close the store</h2>
+      <p>Call <code>close</code> before your process exits. It flushes pending writes and removes the lock file.</p>
+      <pre><code>process.on('SIGTERM', () => {
+  db.close()
+  process.exit(0)
+})</code></pre>
+      <div class="alert" data-tone="warning" role="note">
+        <strong>A write is not on disk until the next flush.</strong> If the process is killed first, you lose up to <code>flushMs</code> of writes. Call <code>close</code>, or use <code>batch</code> for writes you cannot lose.
+      </div>
+
+      <h2 id="api">API</h2>
+      <dl class="api">
+        <dt><code>open(path, options?)</code></dt>
+        <dd>Opens or creates the store at <code>path</code> and returns it. Takes the lock for this process.</dd>
+        <dt><code>get(key)</code></dt>
+        <dd>Returns the value, or <code>undefined</code> if the key is missing or expired. Synchronous.</dd>
+        <dt><code>set(key, value, { ttl })</code></dt>
+        <dd>Stores a value. <code>ttl</code> is optional and in milliseconds.</dd>
+        <dt><code>delete(key)</code></dt>
+        <dd>Removes a key. Returns <code>true</code> if the key existed.</dd>
+        <dt><code>batch(fn)</code></dt>
+        <dd>Runs <code>fn(tx)</code> and writes every change in one flush.</dd>
+        <dt><code>close()</code></dt>
+        <dd>Flushes pending writes, releases the lock and closes the file.</dd>
+      </dl>
+
+      <h2 id="options">Options</h2>
+      <p>Pass options as the second argument to <code>open</code>, or pass one object that includes <code>path</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>path</code></td><td>Required</td><td>Where the data file lives. The directory must exist.</td></tr>
+            <tr><td><code>flushMs</code></td><td><code>50</code></td><td>How long to collect writes before one flush to disk.</td></tr>
+            <tr><td><code>maxBytes</code></td><td>256&nbsp;MB</td><td>Largest size of the data file. A <code>set</code> past this limit throws.</td></tr>
+            <tr><td><code>ttlSweepMs</code></td><td><code>1000</code></td><td>How often expired keys are removed from the file.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code>const db = open('./data/app.larder', {
+  flushMs: 10,
+  maxBytes: 64 * 1024 * 1024,
+})</code></pre>
+
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <details class="accordion">
+        <summary>A lock file is left behind after a crash</summary>
+        <p>Larder writes <code>app.larder.lock</code> next to the data file and removes it on <code>close</code>. After a crash it stays, and the next <code>open</code> throws <code>ELOCKED</code>. Check that no other process has the store open, then delete the lock file.</p>
+        <pre><code>rm ./data/app.larder.lock</code></pre>
+      </details>
+      <details class="accordion">
+        <summary><code>EACCES</code> on the data directory</summary>
+        <p>Larder creates the lock file and a temporary file in the same directory as the data file. Give the user that runs Node read and write access to the directory, not only to the file.</p>
+        <pre><code>chown -R node:node ./data
+chmod u+rwx ./data</code></pre>
+      </details>
+      <details class="accordion">
+        <summary>A read returns a stale value before the flush</summary>
+        <p>Inside the process that wrote it, <code>get</code> always returns the latest value. A copy of the file, a backup or a second machine only sees what the last flush wrote. Lower <code>flushMs</code>, or call <code>close</code> before you copy the file.</p>
+      </details>
+
+      <h2 id="next">Next steps</h2>
+      <ul class="next">
+        <li><a href="/docs/migrate-from-json">Move an existing JSON file into Larder</a></li>
+        <li><a href="/docs/backup">Back up a store while it is running</a></li>
+        <li><a href="/docs/testing">Use an in-memory store in your tests</a></li>
+        <li><a href="/issues">Report a bug</a></li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="docs-foot">
+  <div class="container">
+    <div class="cluster muted" data-justify="between">
+      <p>Larder v2.3.0. MIT licence.</p>
+      <p>Docs last updated 2 December 2026</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

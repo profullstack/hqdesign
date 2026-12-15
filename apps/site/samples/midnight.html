@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-look="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hqdesign: design web pages in code from style prompts</title>
+<meta name="description" content="Pick a style prompt, write a brief, and hqdesign has a model write the page on real CSS, measures it in Chrome and fixes what it finds. CLI, TUI, MCP, API and web app.">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/css/looks.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<style>
+  .hero { padding-block: var(--pf-space-8) var(--pf-space-6); align-items: center; }
+  .hero h1 { font-size: 2.4rem; font-size: --fluid(2.1rem, 3.6rem); line-height: 1.05; max-width: 16ch; }
+  .lede { font-size: 1.15rem; max-width: 46ch; color: var(--pf-color-ink-muted); }
+  .term pre { margin: 0; overflow-x: auto; font-size: .85rem; line-height: 1.6; }
+  .term .ok { color: var(--pf-color-ink); font-weight: 700; }
+  a.button:not([data-variant]) { color: var(--pf-color-canvas); }
+  .bento { display: grid; gap: var(--pf-space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .bento .wide { grid-column: span 2; }
+  @media (max-width: 720px) { .bento .wide { grid-column: auto; } }
+  .num { font-family: var(--pf-font-mono); font-size: 2.2rem; line-height: 1; }
+  .kicker { font-family: var(--pf-font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-color-ink-muted); }
+  .plans { --card-rows: 4; }
+  .how { list-style: none; padding: 0; counter-reset: how; } .how li { counter-increment: how; } .how li::before { content: "0" counter(how); display: block; font-family: var(--pf-font-mono); color: var(--pf-color-ink-muted); margin-bottom: var(--pf-space-2); }
+  footer { padding-block: var(--pf-space-6); color: var(--pf-color-ink-muted); }
+</style>
+</head>
+<body>
+<header class="container">
+  <nav class="cluster" data-justify="between" aria-label="Main">
+    <strong>hqdesign</strong>
+    <span class="cluster">
+      <a href="#styles">Styles</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+    </span>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="split hero">
+    <div class="stack">
+      <p class="kicker">Design in code, not on a canvas</p>
+      <h1>Pick a style. Write a brief. Ship the page.</h1>
+      <p class="lede">hqdesign has a model write your page on real CSS, opens it in Chrome at phone and desktop widths, and sends back every problem it measured until the page passes.</p>
+      <p class="cluster">
+        <a class="button" href="#install">Install with npm</a>
+        <a class="button" data-variant="ghost" href="#styles">See the 18 styles</a>
+      </p>
+    </div>
+    <div class="card term" aria-label="Example terminal session">
+<pre><code>$ hqdesign new brew --style clarity \
+    --brief "Cold brew waitlist, Lisbon"
+$ hqdesign auto brew
+  designing: clarity / waitlist
+  measuring
+  revising: 3 measured problems
+<span class="ok">brew v2: score 97/100</span>
+  0 errors, 0 warnings, 3 notes
+$ hqdesign export brew ./site</code></pre>
+    </div>
+  </section>
+
+  <section class="section" aria-label="In numbers">
+    <div class="grid" data-columns="3" data-rules>
+      <div class="stack" data-space="sm"><span class="num">18</span><span>style prompts you can pick or rewrite</span></div>
+      <div class="stack" data-space="sm"><span class="num">20</span><span>checks measured in a real browser</span></div>
+      <div class="stack" data-space="sm"><span class="num">5</span><span>ways in: CLI, TUI, MCP, API, web app</span></div>
+    </div>
+  </section>
+
+  <section class="section stack" id="styles">
+    <h2>A library of directions, written as prompts</h2>
+    <div class="bento">
+      <article class="card wide stack squircle">
+        <p class="kicker">Pick</p>
+        <h3>Eighteen styles across seven families</h3>
+        <p>High converting, magazine, retro screens, gallery, shop and utility. Each one says how the page is laid out, how the type behaves, how the copy sounds and what to avoid.</p>
+      </article>
+      <article class="card stack squircle">
+        <p class="kicker">Modify</p>
+        <h3>Change the words</h3>
+        <p>Append one line for your audience, or rewrite the whole prompt. Your version is saved beside the originals.</p>
+      </article>
+      <article class="card stack squircle">
+        <p class="kicker">Reuse</p>
+        <h3>One palette, no drift</h3>
+        <p>Every style rides a look from the house stylesheet, so colors and type come from tokens, not from the model.</p>
+      </article>
+      <article class="card stack squircle">
+        <p class="kicker">Measure</p>
+        <h3>Chrome is the critic</h3>
+        <p>Sideways scroll, contrast, small text, tap targets, labels and invented class names are measured, not guessed.</p>
+      </article>
+      <article class="card wide stack squircle">
+        <p class="kicker">Hand off</p>
+        <h3>The output is the site</h3>
+        <p>One HTML file and two stylesheets in a folder. Open it from disk, deploy it as it is, or keep editing it in your own editor.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section stack" id="how">
+    <h2>How it works</h2>
+    <ol class="grid how" data-columns="3">
+      <li><strong>Brief.</strong> Say what the page is for, who reads it and what they should do.</li>
+      <li><strong>Design.</strong> A model on the c0mpute network writes the page from the style prompt.</li>
+      <li><strong>Measure and fix.</strong> Chrome reports what is wrong; the model fixes it; the best version is kept.</li>
+    </ol>
+  </section>
+
+  <section class="section stack" id="install">
+    <h2>Install</h2>
+    <div class="card term"><pre><code>$ npm i -g @profullstack/hqdesign
+$ hqdesign styles
+$ hqdesign serve    <span class="ok"># web app, API and MCP on 127.0.0.1:4747</span></code></pre></div>
+    <details class="accordion">
+      <summary>Can my own coding agent be the designer?</summary>
+      <p>Yes. The prompt tool returns the full brief and stylesheet contract, your agent writes the HTML, and the lint and shoot tools tell it what to fix.</p>
+    </details>
+    <details class="accordion">
+      <summary>Which models does it use?</summary>
+      <p>c0mpute first. OpenAI and Anthropic are fallbacks if you set their keys.</p>
+    </details>
+    <details class="accordion">
+      <summary>What does it cost?</summary>
+      <p>The tool is free and open source under MIT. You pay only for the model calls you make.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="container">
+  <p>hqdesign is MIT licensed. Built on @profullstack/css and @profullstack/modern-css.</p>
+</footer>
+</body>
+</html>

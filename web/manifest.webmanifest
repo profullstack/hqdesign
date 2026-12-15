@@ -1,0 +1,10 @@
+{
+  "name": "hqdesign",
+  "short_name": "hqdesign",
+  "description": "Design web pages in code from a library of style prompts.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
