@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hqdesign</title>
+<meta name="description" content="Design web pages in code from a library of style prompts.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/css/profullstack.css">
+<link rel="stylesheet" href="vendor/modern-css/modern.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="app-head cluster" data-justify="between">
+  <span class="cluster"><strong>hqdesign</strong><span class="badge" id="version"></span></span>
+  <span id="status" role="status" aria-live="polite">loading</span>
+</header>
+
+<main class="app">
+  <section class="pane stack" aria-labelledby="h-style">
+    <h2 id="h-style">1. Pick a style</h2>
+    <div class="cats cluster" id="cats" role="group" aria-label="Style family"></div>
+    <ul class="styles" id="styles" role="list"></ul>
+
+    <div class="stack" data-space="sm">
+      <label for="prompt">Style prompt <small id="promptNote">edit it to change the direction</small></label>
+      <textarea id="prompt" rows="11" spellcheck="true"></textarea>
+      <div class="cluster">
+        <button id="saveStyle" data-variant="secondary" type="button">Save as my style</button>
+        <button id="resetPrompt" data-variant="ghost" type="button">Reset wording</button>
+        <button id="removeStyle" data-variant="ghost" type="button" hidden>Delete my style</button>
+      </div>
+    </div>
+
+    <h2>2. Write the brief</h2>
+    <div class="grid" data-columns="2">
+      <div class="stack" data-space="sm"><label for="name">Project name</label><input id="name" placeholder="coffee-waitlist" autocomplete="off" pattern="[a-z0-9][a-z0-9._-]*"></div>
+      <div class="stack" data-space="sm"><label for="kind">Page kind</label><select id="kind"></select></div>
+    </div>
+    <div class="stack" data-space="sm">
+      <label for="brief">Brief</label>
+      <textarea id="brief" rows="5" placeholder="What the page is for, who reads it, and what they should do. Real names, prices and dates make a better page."></textarea>
+    </div>
+    <div class="cluster">
+      <button id="design" type="button">Design it</button>
+      <button id="copyPrompt" data-variant="ghost" type="button">Copy full prompt for my own agent</button>
+    </div>
+    <p><small>Design it: a model writes the page, Chrome measures it, the model fixes what was measured. This takes a few minutes on c0mpute.</small></p>
+  </section>
+
+  <section class="pane stack" aria-labelledby="h-work">
+    <div class="cluster" data-justify="between">
+      <h2 id="h-work">3. Review</h2>
+      <span class="cluster">
+        <label for="project" class="visually-hidden">Project</label>
+        <select id="project"></select>
+        <span class="segmented" id="widths" role="group" aria-label="Preview width">
+          <label><input type="radio" name="w" value="375">Phone</label>
+          <label><input type="radio" name="w" value="768">Tablet</label>
+          <label><input type="radio" name="w" value="0" checked>Full</label>
+        </span>
+      </span>
+    </div>
+    <div class="stage" id="stage">
+      <p id="empty">No page yet. Pick a style, write a brief and press Design it.</p>
+      <iframe id="preview" title="Page preview" sandbox="allow-scripts" hidden></iframe>
+    </div>
+    <div class="cluster">
+      <label for="instructions" class="visually-hidden">What to change</label>
+      <input id="instructions" placeholder="What to change (leave empty to fix only what Chrome measured)">
+      <button id="revise" type="button">Revise</button>
+      <button id="lint" data-variant="secondary" type="button">Measure</button>
+      <a id="open" class="button" data-variant="ghost" target="_blank" rel="noopener" hidden>Open</a>
+      <button id="remove" data-variant="ghost" type="button">Delete</button>
+    </div>
+    <div id="lintOut" class="stack" data-space="sm"></div>
+    <details class="accordion" id="versionsBox">
+      <summary>Versions</summary>
+      <ul id="versions" role="list" class="stack" data-space="sm"></ul>
+    </details>
+    <p id="where"><small></small></p>
+  </section>
+</main>
+
+<dialog id="saveDialog" closedby="any">
+  <form method="dialog" class="stack">
+    <h2>Save as my style</h2>
+    <div class="stack" data-space="sm"><label for="styleId">Id</label><input id="styleId" required pattern="[a-z0-9][a-z0-9-]*" placeholder="clarity-fintech"></div>
+    <div class="stack" data-space="sm"><label for="styleName">Name</label><input id="styleName" placeholder="Clarity for fintech"></div>
+    <div class="cluster"><button value="save">Save</button><button value="cancel" data-variant="ghost" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="keyDialog">
+  <form method="dialog" class="stack">
+    <h2>Connect to hqdesign</h2>
+    <p>Run <code>hqdesign serve</code> and open the link it prints, or paste the key here.</p>
+    <div class="stack" data-space="sm"><label for="keyInput">Key</label><input id="keyInput" required autocomplete="off"></div>
+    <button value="ok">Connect</button>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
